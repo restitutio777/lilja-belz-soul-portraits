@@ -189,3 +189,11 @@ Der Betreiber arbeitet in diesem und anderen Projekten mal lokal, mal als Cloud-
 - Am Session-Start `git pull` — auf dem neuesten Stand beginnen.
 - Am Ende jeder Arbeitsphase / vor Sessionende alles committen und pushen. Nichts Wichtiges nur uncommitted lokal liegen lassen.
 - Cloud-Sessions sehen NUR den Git-Stand: keine uncommitteten Änderungen, NICHT das lokale Auto-Memory unter `~/.claude/`. Was die andere Seite wissen muss, gehört committet in versionierte Dateien (CLAUDE.md, ggf. `memory/`, Docs, Code).
+
+## Websites: Story first
+
+Für jede Arbeit an Texten, Aufbau oder Gestaltung dieser Website gilt der Rahmen in
+`.claude/skills/story-first-web/SKILL.md` (Skill `story-first-web`). Vor einem Entwurf
+lesen. Kern: erst die Geschichte klären (Kunde ist der Held, wir sind der Wegbegleiter),
+dann den Text aus den Wörtern der Kunden schreiben, erst danach gestalten. Ein Rahmen,
+kein Zwang: die Regeln dieses Projekts gehen vor.
