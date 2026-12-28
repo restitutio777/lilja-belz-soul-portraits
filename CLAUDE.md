@@ -29,13 +29,22 @@ a few assets are client-specific. Don't hardcode "Lilia Belz" into the engine.
 ## Architecture
 
 - **Static site**, built by **Eleventy** from a single content file
-  `src/_data/site.json` into `_site/`. Template: `src/index.njk`. Design system:
-  `src/styles.css` (`:root` OKLCH tokens). Progressive-enhancement JS:
-  `src/script.js`.
+  `src/_data/site.json` into `_site/`. Layout: `src/_includes/base.njk`; pages:
+  `src/index.njk` (home), `src/anfragen.njk` (inquiry in three steps), `danke`,
+  `impressum`, `datenschutz`, `404`. Pure helpers (gallery rows, studio phase):
+  `tools/site-helpers.js`. Design system: `src/styles.css` (`:root` OKLCH
+  tokens). Progressive-enhancement JS: `src/script.js`; everything, including
+  the inquiry, must keep working without it.
+- **Studio phases**: `studio.phase` (`vorstellung` | `geplant` | `offen`) decides
+  what hero, studio section, footer and JSON-LD show. See `STUDIO.md`.
+- **Inquiries**: `/api/anfrage` (public) writes to Upstash/KV, `/api/postfach`
+  (session) reads them for the admin inbox. **Never write inquiry data into the
+  repository, it is public.** Without a store the form falls back to a
+  ready-made mail.
 - **Editing backend** (no DB, no third-party CMS): Vercel serverless functions
   in `api/` + a branded admin at `/admin` (`src/admin/`). Saving commits
   `site.json` back to the repo via the GitHub API → Vercel rebuilds. GitHub *is*
-  the datastore. Details in `BACKEND.md`.
+  the datastore for content. Details in `BACKEND.md`.
 - **Hosting**: Vercel. Push to `main` → production deploy. `vercel.json` sets the
   build command, caching, and security headers.
 
@@ -45,16 +54,18 @@ a few assets are client-specific. Don't hardcode "Lilia Belz" into the engine.
 npm install
 npm run dev      # Eleventy dev server on http://localhost:8080 (site only)
 npm run build    # build to _site/
-node --check <file.js>   # syntax-check a function/admin script (no test suite)
+npm run dev:full # after a build: site + admin + api/ locally, store simulated
+npm test         # unit tests (helpers, inquiries, inbox, save conflicts)
+node --check <file.js>   # syntax-check a function/admin script
 
 # Link-Preview-Bild neu bauen (nach Font- oder Textwechsel), braucht fonttools:
 python3 tools/build-og-image.py
 ```
 
-> The `api/` functions only run on Vercel, **not** under `npm run dev`. To
-> exercise the backend locally use `vercel dev`. Backend/admin logic is
-> browser/serverless-only, so it's best verified on a Vercel **preview**
-> deployment (every PR gets one), not in CI.
+> `npm run dev` serves the static site only. `npm run dev:full` runs the `api/`
+> functions locally (login test@example.com / test). **Saving in the local admin
+> changes `src/_data/site.json`**, so check `git diff` afterwards. Every PR also
+> gets a Vercel **preview**.
 
 ## Documentation map
 
@@ -65,6 +76,7 @@ python3 tools/build-og-image.py
 | `PRODUCT.md` | brand purpose, audience, tone, anti-references |
 | `DESIGN.md` | design system / visual language |
 | `BACKEND.md` | editing backend, env vars, security, image upload |
+| `STUDIO.md` | from presenting the idea to an open studio: phases, what to measure |
 | `RESELLER.md` | per-client onboarding checklist (the product) |
 | `NEXT_SESSION.md` | rolling handover: current state + open points |
 
@@ -83,7 +95,11 @@ starts cleanly.
   it degrades to in-memory rather than blocking a legit login if the store fails.
 - `CONTENT_GITHUB_TOKEN` is **server-side only**; never expose it to the browser.
   Use a fine-grained token scoped to the single repo (Contents: read & write).
-- Every `api/` route that reads/writes content checks `getSession(req)` first.
+- Every `api/` route that reads/writes content or reads inquiries checks
+  `getSession(req)` first. The only public write is `/api/anfrage`: validated,
+  length-limited, rate-limited, with expiry.
+- `vercel.json` sets a strict **CSP**. A new external service is blocked until its
+  host is added there (and named in the privacy notice).
 
 ## Conventions & gotchas
 
@@ -93,6 +109,12 @@ starts cleanly.
   noreply@anthropic.com && git config user.name Claude` if a commit shows as
   unverified).
 - **UI strings are German.** Keep new admin/UI copy in German.
+- **New content field**: add it to `site.json`, to `SCHEMA` in
+  `src/admin/admin.js` and to the template. Optional sections stay invisible
+  while empty (`formate`, `stimmen`).
+- **Nothing invented** in the content: no made-up testimonials, prices, numbers.
+  Files with `unsplash` or `placeholder` in their name count as stock pictures;
+  the site labels them as examples and the admin asks to replace them.
 - **Images**: the admin optimises on upload (downscale to 2400 px long edge,
   re-encode to WebP) and stores the resulting width/height in `site.json`. If
   you touch image handling, keep stored dimensions matching the actual file or
@@ -109,9 +131,9 @@ Tokens in `:root`:
 
 | Token | Font | Einsatz |
 |---|---|---|
-| `--font-display` | Acheria (400, kein Italic) | Überschriften (h1/h2, Ablauf-Ziffern und -Titel, Fakten-Begriffe) und die Wortmarke |
-| `--font-serif` | Fraunces (variabel, 300–400) | Serifentext: Leads, Zitate, Italics, Wortmarke, Mobile-Nav, FAQ-Fragen |
-| `--font-body` | Hanken Grotesk (300–600) | Fließtext, Labels, Buttons |
+| `--font-display` | Acheria (400, kein Italic) | nur h1/h2, die Ablauf-Ziffern und die Wortmarke |
+| `--font-serif` | Fraunces (variabel, 300–400) | h3, große Aussagen, Zitate, FAQ-Fragen, Mobile-Nav, Admin-Überschriften |
+| `--font-body` | Hanken Grotesk (300–600) | Leads, Fließtext, Fakten, Labels, Buttons |
 
 Fraunces und Hanken haben einen `unicode-range`-Split (latin / latin-ext);
 Acheria ist eine einzelne Datei (173 Glyphen, 26 KB) und braucht keinen.
@@ -123,7 +145,7 @@ und die Tokens anfassen — nicht die Regeln darunter.
 
 Die Wortmarke bekommt kein Bold: ein synthetisches 700 füllt bei Acheria die
 Punzen und plättet den Strichkontrast. Präsenz kommt stattdessen aus etwas mehr
-Größe (1,62 rem) und offener Laufweite (0,045 em).
+Größe (1,6 rem) und offener Laufweite (0,04 em).
 
 Das Link-Preview-Bild `src/og.jpg` ist typografisch und wird aus denselben
 Fonts erzeugt (`tools/build-og-image.py`, setzt jede Glyphe als SVG-Pfad).
@@ -165,7 +187,7 @@ Solange nicht gekauft ist, gibt es zwei Rückwege:
    Fraunces steht schon im Fallback-Stack). In `src/styles.css`:
    `--font-display: "Fraunces", Georgia, "Times New Roman", serif;`
    Danach den Acheria-`@font-face`-Block, `src/fonts/acheria-regular.woff2`
-   und den Preload in `src/index.njk` entfernen.
+   und den Preload in `src/_includes/base.njk` entfernen.
 2. Headlines in Pfade umwandeln und als SVG ausliefern — dann wird keine
    Font-Datei ausgeliefert. Die Demo-EULA deckt aber auch das nicht
    ausdrücklich ab.

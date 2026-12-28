@@ -54,4 +54,4 @@ next in the stack:
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
 
 then drop the Acheria @font-face block, this .woff2, and the preload in
-../index.njk.
+../_includes/base.njk.

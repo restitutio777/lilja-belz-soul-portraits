@@ -1,64 +1,81 @@
-# DESIGN.md, Lilia Belz, Soul Portraits
+# DESIGN.md
 
-## Theme
-Warm paper light theme. Scene: a person in soft daylight by a window, unhurried, gently
-seen. Calm and intimate, never clinical. Not dark.
+Functional minimalism. The photographs carry the page, the interface is quiet and exact.
+Every rule below serves one of three things: see the picture, understand the offer, ask
+for a conversation.
 
-## Color (OKLCH)
+## Principles
+
+1. **The picture is never touched.** No filter, no grain, no overlay, no hover effect, no
+   cropping in the gallery. A portrait keeps its own colours and its own edges.
+2. **Order instead of ornament.** One grid, one hairline, one accent. If a section needs a
+   decoration to work, its text or its picture is not right yet.
+3. **Nothing moves by itself.** No scroll reveals, no parallax, no breathing images. Content
+   is there when you get there.
+4. **One action.** "Vorgespräch anfragen" (`hero.cta_label`), the same words everywhere.
+
+## Color (OKLCH, tokens in `src/styles.css` `:root`)
+
 | Role | Token | Value |
 |---|---|---|
-| Paper background | --paper | oklch(0.972 0.008 75) |
-| Paper raised | --paper-2 | oklch(0.948 0.012 72) |
-| Ink (text) | --ink | oklch(0.255 0.014 55) |
-| Ink soft | --ink-soft | oklch(0.435 0.018 52) |
-| Hairline | --line | oklch(0.86 0.012 68) |
-| Accent clay | --clay | oklch(0.585 0.088 44) |
-| Accent clay deep (small text) | --clay-deep | oklch(0.5 0.092 42) |
-| Deep band | --night | oklch(0.255 0.02 52) |
+| Wall (background) | --paper | oklch(0.985 0.004 80) |
+| Band (studio section) | --paper-2 | oklch(0.955 0.007 75) |
+| Text, primary button | --ink | oklch(0.235 0.012 55) |
+| Secondary text | --ink-soft | oklch(0.42 0.014 55) |
+| Fine print | --ink-faint | oklch(0.5 0.014 55) |
+| Hairline | --line | oklch(0.87 0.008 70) |
+| Accent | --clay | oklch(0.5 0.092 42) |
+| Footer | --night, --night-soft, --night-line | |
 
-Strategy: restrained, warm tinted neutrals plus one earthy clay accent. One deep band
-(About) for rhythm and intimacy. Never pure #000 or #fff.
+The wall is light and nearly neutral so that skin tones are judged against white, not
+against cream. Clay is rare: status line, focus ring, button hover.
 
 ## Typography
-- Headings: Acheria (`--font-display`), single weight 400, tracking near zero. Used for
-  h1/h2, Ablauf step numbers and step headings, and the Fakten terms.
-- Serif text: Fraunces (`--font-serif`, variable), 300 to 400 — leads, pull quotes,
-  italics, wordmark, mobile nav, FAQ questions. Acheria has no italic and gets hard to
-  read below ~1.4rem, so everything sentence-length stays here.
-- Body and labels: Hanken Grotesk (`--font-body`), 300 to 600.
-- Eyebrows: 0.74rem, uppercase, 0.22em tracking, clay-deep.
-- Body measure capped near 60ch. Fluid scale via clamp(), contrast >= 1.25 between steps.
+
+- **Acheria** (`--font-display`): h1, h2, step numerals and the wordmark. Nothing else. No
+  italic, no bold, hard to read below about 1.6rem.
+- **Fraunces** (`--font-serif`): h3, statements, FAQ questions, quotes.
+- **Hanken Grotesk** (`--font-body`): everything else, 400 to 600.
+- Body 17 to 19px, line height 1.6, measure at most about 60ch.
+- No uppercase labels, no letter-spaced eyebrows. A heading says what the section is.
 
 ## Layout
-- Centered shell, max 1240px, fluid side padding.
-- Asymmetric hero (text / tall 4:5 portrait).
-- Portfolio: CSS columns masonry, 3 / 2 / 1 across breakpoints.
-- Ablauf: numbered editorial rows with hairline dividers, large serif numerals (no cards).
-- Raum: asymmetric editorial collage, copy plus a square detail stacked beside one tall image.
-- About: deep band, photo plus text plus pull quote.
-- Beratung: two columns, definition list of facts (no cards).
-- Generous, varied vertical rhythm.
+
+- Shell max 1360px, fluid side padding, `--gutter` between columns.
+- Two recurring splits: text left with picture right (hero, studio), and heading left with
+  content right (facts, questions, about, contact).
+- The hero headline is sized by its container (`cqi`), so its two lines stay two lines.
+- **Gallery rows** (`tools/site-helpers.js`, `galleryRows`): consecutive pictures form rows
+  of equal height, each as wide as its format asks. The order is the owner's. On phones,
+  landscape pictures take the full width and portraits sit in pairs.
+- Formats and facts are rows with hairlines, not cards.
+- Below 1020px the navigation folds into a full-screen `<dialog>`.
+
+## Forms
+
+- Real labels above the fields, 16px text so phones do not zoom, 44px minimum height.
+- Choices are large buttons with a filled selected state (native radios underneath).
+- The inquiry shows one step at a time. The browser's back button goes one step back.
+- Errors stand under the field, in words, and move the focus there.
+- Without JavaScript the whole form is one page and still works.
 
 ## Motion
-- Scroll reveal: opacity and translateY, ease-out-expo, gentle stagger. No layout animation.
-- Image hover: subtle scale plus desaturate to full color.
-- Sticky header gains paper background and hairline on scroll.
-- Scroll spy: the header nav marks the section in view with a quiet clay hairline.
-- Full prefers-reduced-motion support.
 
-## Image treatment
-Unify mixed source photos with a subtle warm desaturation baseline; restore full color on
-hover in the gallery. Adds a quiet, fine art cohesion.
+Only as feedback: colour changes on hover and focus (150 to 300ms), and the blurred preview
+gives way to the loaded picture. `prefers-reduced-motion` turns off smooth scrolling and
+all transitions.
 
-Portfolio uses blur-up loading: each gallery figure carries a tiny inline LQIP (a ~24px
-blurred JPEG data URI) as its background; the full image fades in over it once loaded.
-Gated on a .js class so images stay visible without scripts. Reduced motion keeps the fade
-but drops the hover scale.
+## Picture viewer
 
-## Bans honored
-No side-stripe borders, no gradient text, no decorative glassmorphism, no hero-metric
-template, no identical icon-card grids, no modals, no em dashes in copy.
-One sanctioned exception (owner decision): the gallery lightbox — a quiet,
-warm-paper fullscreen view of a clicked portrait (JS-only enhancement, Esc/
-arrow keys, focus trapped, background inert). It keeps the paper palette; no
-black overlay, no chrome beyond three hairline round buttons and a counter.
+A click on a gallery picture opens it full screen on the same light wall: native
+`<dialog>`, arrow keys, swipe, Esc, counter. Without JavaScript the link opens the file.
+
+## Admin
+
+Same type and colours. One area at a time, a sidebar on desktop, a select on phones. Charts
+use a single hue with every value written out. Status is always a word, never only a colour.
+
+## Not here
+
+Cards with shadows, gradients, icon grids, badges, carousels, counters, sticky banners,
+custom cursors, em dashes in copy.

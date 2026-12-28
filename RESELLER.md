@@ -33,16 +33,30 @@ own repo and deployed branch. Redeploy once after setting the variables.
 
 > Without these the admin fails closed (no login), which is the safe default.
 
+### 3b. Store for inquiries
+Vercel → Storage → *Create Database* → **Upstash for Redis** (region Frankfurt,
+free tier), connect it to the project, redeploy. Without it the form falls back
+to the visitor's mail program and the admin cannot count demand. Mail
+notifications are optional (`RESEND_API_KEY`). Details: `BACKEND.md`, *Anfragen*.
+
 ### 4. Brand the front end
-- **Colours & fonts:** `src/styles.css` `:root` tokens — adjust `--paper*`
-  (background), `--ink*` (text), `--clay*` (accent), and `--font-display` /
-  `--font-body`. (Colours are OKLCH.)
+- **Colours & fonts:** `src/styles.css` `:root` tokens: `--paper*` (background),
+  `--ink*` (text), `--clay` (accent), `--night*` (footer), `--font-display`,
+  `--font-serif`, `--font-body`. (Colours are OKLCH.) The admin has its own small
+  set at the top of `src/admin/admin.css`; `meta.theme_color` follows `--paper`.
+- **Font licence:** Acheria is a demo for personal use only. Buy the licence or
+  switch to Fraunces before a client goes live (`CLAUDE.md`, *Fonts*).
 - **Fonts (loading):** fonts are **self-hosted** (WOFF2 in `src/fonts/`,
   `@font-face` at the top of `src/styles.css`, mirrored in `src/admin/admin.css`)
   so no visitor data goes to Google. To swap typefaces, replace the WOFF2 files
   and those `@font-face` blocks plus the `<link rel="preload">` in
-  `src/index.njk` (see `src/fonts/README.txt` for how to fetch them).
-- **Wordmark, copy, images, email:** all in `/admin` (or `src/_data/site.json`).
+  `src/_includes/base.njk` (see `src/fonts/README.txt` for how to fetch them).
+- **Name, logo, copy, images, email, phone:** all in `/admin` (or
+  `src/_data/site.json`). Without a logo file the name is set in type.
+- **Studio:** choose the phase (`STUDIO.md`). A photographer with a room starts
+  with *Offen*.
+- **Testimonials and prices:** only real ones. Both sections stay invisible until
+  something is entered.
 - **Favicon:** replace `src/favicon.svg`, `src/apple-touch-icon.png`.
 - **Social image:** `src/og.jpg` is generated, not photographed — edit the
   `CONTENT` block in `tools/build-og-image.py` (claim, name, sub line) and run
@@ -52,21 +66,26 @@ own repo and deployed branch. Redeploy once after setting the variables.
 
 ### 5. Domain
 Add the client’s custom domain in Vercel (free). Update `meta.site_url` in the
-admin, and `src/robots.txt` / `src/sitemap.xml` to the new domain.
+admin; robots.txt, sitemap.xml and the preview card follow it.
 
 ### 6. Hand over
 Give the photographer their `/admin` URL plus the `ADMIN_EMAIL` and password.
-They edit; every save commits and redeploys automatically.
+They edit; every save commits and redeploys automatically. The first page in the
+admin, *Übersicht*, is their onboarding: it lists what is still missing before
+the launch (own pictures, legal pages, licence, domain, store) and links to the
+right place. Hand over when *Vor dem Start* reads *Startklar*.
 
 ## What changes per client (summary)
 
 | Concern | Where |
 | --- | --- |
 | Content (text, images) | `/admin` → `src/_data/site.json` |
-| Colours & fonts | `src/styles.css` `:root`, fonts link in `src/index.njk` |
+| Colours & fonts | `src/styles.css` `:root`, preload in `src/_includes/base.njk` |
+| Studio phase, address, hours | `/admin` (Studio) |
+| Inquiries | Upstash store of the client's own Vercel project |
 | Brand name / email | `/admin` (brand.*) |
 | Favicon / OG image | `src/favicon.svg`, `src/apple-touch-icon.png`, `src/og.jpg` |
-| Domain & SEO URLs | Vercel domain, `meta.site_url`, robots/sitemap |
+| Domain & SEO URLs | Vercel domain, `meta.site_url` |
 | Login & token | Vercel environment variables |
 
 Everything else — the editor, the build, the deploy flow — is shared and needs
