@@ -762,7 +762,7 @@ async function onSave(force) {
     const data = await res.json().catch(() => ({}));
     if (res.status === 401) return showLogin();
     if (res.status === 409) {
-      setStatus("Nicht gespeichert: Die Inhalte wurden an anderer Stelle geändert.", "err");
+      setStatus("Nicht gespeichert: Die Inhalte wurden an anderer Stelle geändert. Seite neu laden zeigt die neue Fassung.", "err");
       if (window.confirm("Die Inhalte wurden inzwischen an anderer Stelle geändert, zum Beispiel in einem zweiten Fenster.\n\nMit deiner Fassung überschreiben?")) return await onSave(true);
       return;
     }

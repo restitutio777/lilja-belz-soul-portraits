@@ -28,19 +28,16 @@ ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / "src" / "fonts"
 
 W, H = 1200, 630
-PAPER = "#f9f5f0"
-INK = "#28211c"
-INK_SOFT = "#5a4f48"
-CLAY_DEEP = "#8f5037"
-LINE = "#d6d0c9"
+PAPER = "#fbfaf7"
+INK = "#241f1b"
+INK_SOFT = "#544c46"
 
 # Wording of the card. Keep the claim to two short lines — anything longer
 # stops being readable at the size link previews are actually shown.
 CONTENT = {
-    "eyebrow": "SOUL PORTRAITS",
     "claim": ["Gesehen werden,", "wie du wirklich bist."],
     "brand": "Lilia Belz",
-    "brand_sub": "FEINFÜHLIGE PORTRÄTFOTOGRAFIE",
+    "brand_sub": "Soul Portraits, Porträtfotografie",
 }
 
 
@@ -105,48 +102,24 @@ def group(paths, fill):
 
 def build_svg():
     acheria = Face(FONTS / "acheria-regular.woff2")
-    # 600 for the tracked small caps: at 15px the 300..600 variable range
-    # needs the top end to stay legible against paper.
-    hanken = Face(FONTS / "hanken-normal-latin.woff2", weight=600)
-    hanken_regular = Face(FONTS / "hanken-normal-latin.woff2", weight=400)
+    hanken = Face(FONTS / "hanken-normal-latin.woff2", weight=400)
 
-    margin = 96
+    margin = 88
     out = []
 
-    # Eyebrow, top left.
-    eyebrow_size = 15
-    paths, _ = hanken.text_paths(
-        CONTENT["eyebrow"], eyebrow_size, margin, margin + eyebrow_size, tracking=0.22
-    )
-    out.append(group(paths, CLAY_DEEP))
-
-    # Claim, two lines, optically centred in the card's upper two thirds.
-    claim_size = 74
-    line_height = 104
-    first_baseline = 276
+    # The claim carries the card, as large as two lines allow: link previews
+    # are shown a few centimetres wide.
+    claim_size = 100
+    longest = max(acheria.width(line, claim_size) for line in CONTENT["claim"])
+    claim_size = min(claim_size, claim_size * (W - 2 * margin) / longest)
     for i, line in enumerate(CONTENT["claim"]):
-        paths, _ = acheria.text_paths(
-            line, claim_size, margin, first_baseline + i * line_height, tracking=0.005
-        )
+        paths, _ = acheria.text_paths(line, claim_size, margin, 184 + i * claim_size * 1.2)
         out.append(group(paths, INK))
 
-    # Hairline above the brand block, the same 1px rule the site uses.
-    rule_y = 446
-    out.append(
-        f'<rect x="{margin}" y="{rule_y}" width="{W - 2 * margin}" height="1" fill="{LINE}"/>'
-    )
-
-    # Brand name in the display face, sub line in tracked Hanken.
-    brand_size = 32
-    paths, _ = acheria.text_paths(
-        CONTENT["brand"], brand_size, margin, rule_y + 66, tracking=0.045
-    )
+    # Brand block on the bottom margin, set like the wordmark on the site.
+    paths, _ = acheria.text_paths(CONTENT["brand"], 44, margin, 502, tracking=0.04)
     out.append(group(paths, INK))
-
-    sub_size = 13
-    paths, _ = hanken.text_paths(
-        CONTENT["brand_sub"], sub_size, margin, rule_y + 100, tracking=0.22
-    )
+    paths, _ = hanken.text_paths(CONTENT["brand_sub"], 25, margin, 542)
     out.append(group(paths, INK_SOFT))
 
     body = "\n  ".join(out)
