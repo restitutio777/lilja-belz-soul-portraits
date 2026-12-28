@@ -1,381 +1,264 @@
 ---
 permalink: /index.html
+path: /
 ---
-<!doctype html>
-<html lang="de">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{{ site.meta.title }}</title>
-  <meta name="description" content="{{ site.meta.description }}" />
-  <meta name="author" content="{{ site.brand.name }}" />
-  <meta name="theme-color" content="{{ site.meta.theme_color }}" />
-  <link rel="canonical" href="{{ site.meta.site_url }}/" />
+{% extends "base.njk" %}
 
-  <!-- Open Graph / social -->
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="de_DE" />
-  <meta property="og:site_name" content="{{ site.brand.name }}" />
-  <meta property="og:title" content="{{ site.meta.og_title }}" />
-  <meta property="og:description" content="{{ site.meta.og_description }}" />
-  <meta property="og:url" content="{{ site.meta.site_url }}/" />
-  <meta property="og:image" content="{{ site.meta.site_url }}/og.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="{{ site.meta.og_image_alt }}" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="{{ site.meta.og_title }}" />
-  <meta name="twitter:description" content="{{ site.meta.twitter_description }}" />
-  <meta name="twitter:image" content="{{ site.meta.site_url }}/og.jpg" />
+{% block preload %}
+  <link rel="preload" as="image" imagesrcset="{{ site.hero.image | srcsetFor }}" imagesizes="(min-width: 860px) 40vw, 92vw" fetchpriority="high" />
+{% endblock %}
 
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-
-  <!-- Preload the hero portrait across all srcset variants for a calmer first load -->
-  <link rel="preload" as="image" imagesrcset="{{ site.hero.image | srcsetFor }}" imagesizes="(min-width: 860px) 30vw, 100vw" fetchpriority="high" />
-
-  <!-- Self-hosted fonts (declared in styles.css). Preload the three faces used
-       above the fold so the hero text renders without a flash. -->
-  <link rel="preload" as="font" type="font/woff2" href="fonts/acheria-regular.woff2" crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href="fonts/fraunces-normal-latin.woff2" crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href="fonts/hanken-normal-latin.woff2" crossorigin />
-
-  <link rel="stylesheet" href="styles.css" />
-
-  <script type="application/ld+json">
-  {
+{% block head %}
+  {%- set studio = site.studio | studioInfo %}
+  {%- set business = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    "name": "{{ site.brand.name }}, {{ site.brand.tagline }}",
-    "description": "{{ site.meta.description }}",
-    "image": "{{ site.meta.site_url }}/{{ site.hero.image }}",
-    "url": "{{ site.meta.site_url }}/",
-    "email": "{{ site.brand.email }}",
-    {% if site.brand.phone %}"telephone": "{{ site.brand.phone }}",
-    {% endif %}"areaServed": "DE",
-    "priceRange": "auf Anfrage",
-    "founder": { "@type": "Person", "name": "{{ site.brand.name }}", "jobTitle": "Porträtfotografin" }
-  }
-  </script>
+    "name": site.brand.name + ", " + site.brand.tagline,
+    "description": site.meta.description,
+    "url": site.meta.site_url + "/",
+    "image": site.meta.site_url + "/og.jpg",
+    "email": site.brand.email,
+    "telephone": site.brand.phone or undefined,
+    "founder": { "@type": "Person", "name": site.brand.name, "jobTitle": site.brand.role or undefined },
+    "areaServed": "DE" if not studio.hasAddress else undefined,
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": studio.street,
+      "postalCode": studio.zip,
+      "addressLocality": studio.city,
+      "addressCountry": "DE"
+    } if studio.hasAddress else undefined,
+    "hasMap": studio.route if studio.hasAddress else undefined
+  } %}
+  <script type="application/ld+json">{{ business | jsonScript | safe }}</script>
+  {%- if site.fragen.items and site.fragen.items.length %}
+  {%- set questions = [] %}
+  {%- for item in site.fragen.items %}
+  {%- set questions = (questions.push({ "@type": "Question", "name": item.question, "acceptedAnswer": { "@type": "Answer", "text": item.answer } }), questions) %}
+  {%- endfor %}
+  <script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": questions } | jsonScript | safe }}</script>
+  {%- endif %}
+{% endblock %}
 
-  {% if site.fragen and site.fragen.items and site.fragen.items.length %}
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {%- for item in site.fragen.items %}
-      {
-        "@type": "Question",
-        "name": {{ item.question | dump | safe }},
-        "acceptedAnswer": { "@type": "Answer", "text": {{ item.answer | dump | safe }} }
-      }{% if not loop.last %},{% endif %}
-      {%- endfor %}
-    ]
-  }
-  </script>
-  {% endif %}
-</head>
-<body>
-  <a class="skip-link" href="#main">Zum Inhalt springen</a>
-
-  <header class="site-header" id="top">
-    <div class="shell header-inner">
-      <a class="wordmark" href="#top" aria-label="{{ site.brand.name }}, zur Startseite">
-        <span class="wordmark-name">{{ site.brand.name }}</span>
-        <span class="wordmark-sub">{{ site.brand.tagline }}</span>
-      </a>
-
-      <nav class="nav" aria-label="Hauptnavigation">
-        <a href="#portfolio">Portfolio</a>
-        <a href="#ablauf">Ablauf</a>
-        <a href="#fragen">Fragen</a>
-        <a href="#ueber">Über mich</a>
-        <a href="#kontakt" class="nav-cta">{{ site.hero.cta_label or "Vorgespräch anfragen" }}</a>
-      </nav>
-
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menü öffnen">
-        <span></span><span></span>
-      </button>
-    </div>
-  </header>
-
-  <div class="mobile-nav" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Navigation" hidden>
-    <nav aria-label="Mobile Navigation">
-      <a href="#portfolio">Portfolio</a>
-      <a href="#ablauf">Ablauf</a>
-      <a href="#fragen">Fragen</a>
-      <a href="#ueber">Über mich</a>
-      <a href="#kontakt">Kontakt</a>
-    </nav>
-  </div>
-
-  <main id="main">
-
-    <!-- HERO -->
+{% block content %}
     <section class="hero" aria-labelledby="hero-title">
       <div class="shell hero-grid">
-        <div class="hero-copy">
+        <div class="hero-head">
           {% if site.hero.greeting_enabled %}
-          <p class="hero-greeting reveal" data-greeting-template="{{ site.hero.greeting_template }}" hidden></p>
+          <p class="hero-greeting" data-greeting-template="{{ site.hero.greeting_template }}" hidden></p>
           {% endif %}
-          <p class="eyebrow reveal">{{ site.hero.eyebrow }}</p>
-          <h1 class="hero-title reveal" id="hero-title">{{ site.hero.title_line1 }}<br class="hero-br" /> {{ site.hero.title_line2 }}</h1>
-          <p class="hero-lead reveal">{{ site.hero.lead }}</p>
-          <div class="hero-actions reveal">
-            <a class="btn btn-primary btn-lg" href="#kontakt">{{ site.hero.cta_label or "Vorgespräch anfragen" }}</a>
-            {% if site.hero.cta_note %}<p class="hero-cta-note">{{ site.hero.cta_note }}</p>{% endif %}
-          </div>
+          <h1 id="hero-title">{{ site.hero.title_line1 }}<br /> {{ site.hero.title_line2 }}</h1>
         </div>
-        <figure class="hero-media reveal">
-          {% respImg site.hero.image, site.hero.image_alt, "(min-width: 860px) 30vw, 100vw", false, "high" %}
+        <figure class="hero-media">
+          {% respImg site.hero.image, site.hero.image_alt, "(min-width: 860px) 40vw, 92vw", false, "high" %}
         </figure>
+        <div class="hero-body">
+          <p class="hero-status">{{ studio.status }}</p>
+          <p class="hero-lead">{{ site.hero.lead }}</p>
+          <a class="btn btn-primary" href="/anfragen">{{ cta }}</a>
+          {% if site.hero.cta_note %}<p class="fine">{{ site.hero.cta_note }}</p>{% endif %}
+        </div>
       </div>
     </section>
 
-    <!-- INTRO / PHILOSOPHIE -->
-    <section class="intro" id="intro" aria-labelledby="intro-title">
+    <section class="section intro" aria-label="Worum es geht">
       <div class="shell intro-grid">
-        <p class="eyebrow reveal" id="intro-title">{{ site.intro.eyebrow }}</p>
-        <div class="intro-body">
-          <p class="lead reveal">{{ site.intro.paragraphs[0] }}</p>
-          <p class="reveal">{{ site.intro.paragraphs[1] }}</p>
+        <p class="statement">{{ site.intro.paragraphs[0] }}</p>
+        <div class="intro-more">
+          {%- for text in site.intro.paragraphs %}{% if not loop.first %}
+          <p>{{ text }}</p>
+          {%- endif %}{% endfor %}
         </div>
       </div>
     </section>
 
-    <!-- FLOW, Intro zu Portfolio -->
-    <div class="flow reveal">
-      <span class="flow-line" aria-hidden="true"></span>
-      <span class="flow-node" aria-hidden="true"></span>
-      <span class="flow-word">{{ site.portfolio.flow_intro }}</span>
-    </div>
-
-    <!-- PORTFOLIO -->
-    <section class="portfolio" id="portfolio" aria-labelledby="portfolio-title">
+    {%- set rows = site.portfolio.items | galleryRows %}
+    {%- if rows.length %}
+    <section class="section section-flush" id="portraits" aria-labelledby="portraits-title">
       <div class="shell">
-        <div class="section-head reveal">
-          <p class="eyebrow">{{ site.portfolio.eyebrow }}</p>
-          <h2 class="section-title" id="portfolio-title">{{ site.portfolio.title }}</h2>
-          <p class="section-note">{{ site.portfolio.note }}</p>
+        <div class="section-head">
+          <h2 id="portraits-title">{{ site.portfolio.title }}</h2>
+          {%- set beispiel = false %}
+          {%- for item in site.portfolio.items %}{% if item.image | istPlatzhalter %}{% set beispiel = true %}{% endif %}{% endfor %}
+          <p>{% if beispiel %}Beispielbilder, noch nicht aus eigenen Begegnungen. Dein Porträt entsteht ganz neu, gemeinsam.{% else %}{{ site.portfolio.note }}{% endif %}</p>
         </div>
-
         <div class="gallery">
-{%- for item in site.portfolio.items %}
-          <figure class="gallery-item reveal{% if item.placeholder %} has-lqip{% endif %}"{% if item.placeholder %} style="--lqip:url('{{ item.placeholder }}')"{% endif %}>{% respImg item.image, item.alt, "(min-width: 1024px) 33vw, (min-width: 860px) 50vw, 100vw" %}</figure>
-{%- endfor %}
+          {%- for row in rows %}
+          <div class="gallery-row" style="--sum:{{ row.sum }}">
+            {%- for item in row.items %}
+            <a class="gallery-item{% if item.wide %} is-wide{% endif %}" href="{{ item.image | largestFor }}" aria-label="Bild vergrößern: {{ item.alt }}" style="--r:{{ item.ratio }}{% if item.placeholder %};--lqip:url('{{ item.placeholder }}'){% endif %}">{% respImg item.image, item.alt, item.sizes %}</a>
+            {%- endfor %}
+          </div>
+          {%- endfor %}
         </div>
       </div>
     </section>
+    {%- endif %}
 
-    <!-- FLOW, Portfolio zu Ablauf -->
-    <div class="flow reveal">
-      <span class="flow-line" aria-hidden="true"></span>
-      <span class="flow-node" aria-hidden="true"></span>
-      <span class="flow-word">{{ site.ablauf.flow_intro }}</span>
-    </div>
-
-    <!-- ABLAUF -->
-    <section class="ablauf" id="ablauf" aria-labelledby="ablauf-title">
+    <section class="section section-flush" id="ablauf" aria-labelledby="ablauf-title">
       <div class="shell">
-        <div class="section-head reveal">
-          <p class="eyebrow">{{ site.ablauf.eyebrow }}</p>
-          <h2 class="section-title" id="ablauf-title">{{ site.ablauf.title }}</h2>
+        <div class="section-head">
+          <h2 id="ablauf-title">{{ site.ablauf.title }}</h2>
         </div>
-
         <ol class="steps">
-{%- for step in site.ablauf.steps %}
-          <li class="step reveal">
-            <span class="step-num" aria-hidden="true">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>
-            <div class="step-body">
-              <h3>{{ step.title }}</h3>
-              <p>{{ step.text }}</p>
-            </div>
+          {%- for step in site.ablauf.steps %}
+          <li>
+            <span class="step-num" aria-hidden="true">{{ loop.index }}</span>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.text }}</p>
           </li>
-{%- endfor %}
+          {%- endfor %}
         </ol>
       </div>
     </section>
 
-    {% if site.fragen and site.fragen.items and site.fragen.items.length %}
-    <!-- FRAGEN -->
-    <section class="fragen" id="fragen" aria-labelledby="fragen-title">
-      <div class="shell">
-        <div class="section-head reveal">
-          <p class="eyebrow">{{ site.fragen.eyebrow }}</p>
-          <h2 class="section-title" id="fragen-title">{{ site.fragen.title }}</h2>
-        </div>
-        <div class="fragen-list">
-{%- for item in site.fragen.items %}
-          <details class="frage reveal">
-            <summary>
-              <span class="frage-q">{{ item.question }}</span>
-              <span class="frage-icon" aria-hidden="true"></span>
-            </summary>
-            <p class="frage-a">{{ item.answer }}</p>
-          </details>
-{%- endfor %}
-        </div>
-        <p class="section-cta reveal"><a class="btn btn-ghost" href="#kontakt">{{ site.hero.cta_label or "Vorgespräch anfragen" }}</a></p>
-      </div>
-    </section>
-    {% endif %}
-
-    <!-- FLOW, Ablauf zu Raum -->
-    <div class="flow reveal">
-      <span class="flow-line" aria-hidden="true"></span>
-      <span class="flow-node" aria-hidden="true"></span>
-      <span class="flow-word">{{ site.raum.flow_intro }}</span>
-    </div>
-
-    <!-- DER RAUM -->
-    <section class="raum" id="raum" aria-labelledby="raum-title">
-      <div class="shell raum-grid">
-        <div class="raum-text reveal">
-          <p class="eyebrow">{{ site.raum.eyebrow }}</p>
-          <h2 class="section-title" id="raum-title">{{ site.raum.title }}</h2>
-          <p>{{ site.raum.paragraphs[0] }}</p>
-          <p>{{ site.raum.paragraphs[1] }}</p>
-        </div>
-        <figure class="raum-media raum-detail reveal">
-          {% respImg site.raum.image_detail.image, site.raum.image_detail.alt, "(min-width: 860px) 50vw, 100vw" %}
-        </figure>
-        <figure class="raum-media raum-main reveal">
-          {% respImg site.raum.image_main.image, site.raum.image_main.alt, "(min-width: 860px) 50vw, 100vw" %}
-        </figure>
-      </div>
-    </section>
-
-    {% if site.stimmen and site.stimmen.items and site.stimmen.items.length %}
-    <!-- FLOW, Raum zu Stimmen -->
-    <div class="flow reveal">
-      <span class="flow-line" aria-hidden="true"></span>
-      <span class="flow-node" aria-hidden="true"></span>
-      <span class="flow-word">{{ site.stimmen.flow_intro }}</span>
-    </div>
-
-    <!-- STIMMEN -->
-    <section class="stimmen" id="stimmen" aria-labelledby="stimmen-title">
-      <div class="shell">
-        <div class="section-head reveal">
-          <p class="eyebrow">{{ site.stimmen.eyebrow }}</p>
-          <h2 class="section-title" id="stimmen-title">{{ site.stimmen.title }}</h2>
-        </div>
-        <div class="stimmen-list">
-{%- for item in site.stimmen.items %}
-          <figure class="stimme reveal">
-            <blockquote class="stimme-quote">{{ item.quote }}</blockquote>
-            <figcaption class="stimme-attribution">{{ item.name }}{% if item.context %} <span class="stimme-context">— {{ item.context }}</span>{% endif %}</figcaption>
-          </figure>
-{%- endfor %}
-        </div>
-      </div>
-    </section>
-    {% endif %}
-
-    <!-- ÜBER MICH (deep band) -->
-    <section class="about" id="ueber" aria-labelledby="about-title">
-      <div class="shell about-grid">
-        <figure class="about-media reveal">
-          {% respImg site.about.image, site.about.image_alt, "(min-width: 1024px) 45vw, 100vw" %}
-        </figure>
-        <div class="about-copy">
-          <p class="eyebrow eyebrow-light reveal">{{ site.about.eyebrow }}</p>
-          <h2 class="section-title section-title-light reveal" id="about-title">{{ site.about.title }}</h2>
-          <p class="reveal">{{ site.about.paragraphs[0] }}</p>
-          <p class="reveal">{{ site.about.paragraphs[1] }}</p>
-          <blockquote class="about-quote reveal">{{ site.about.quote }}</blockquote>
-        </div>
-      </div>
-    </section>
-
-    <!-- BERATUNG / RAHMEN -->
-    <section class="beratung" id="beratung" aria-labelledby="beratung-title">
-      <div class="shell beratung-grid">
-        <div class="beratung-intro reveal">
-          <p class="eyebrow">{{ site.beratung.eyebrow }}</p>
-          <h2 class="section-title" id="beratung-title">{{ site.beratung.title }}</h2>
+    <section class="section section-flush" id="rahmen" aria-labelledby="rahmen-title">
+      <div class="shell split">
+        <div class="split-head">
+          <h2 id="rahmen-title">{{ site.beratung.title }}</h2>
           <p>{{ site.beratung.intro }}</p>
         </div>
-
         <dl class="facts">
-{%- for fact in site.beratung.facts %}
-          <div class="fact reveal">
+          {%- for fact in site.beratung.facts %}
+          <div>
             <dt>{{ fact.term }}</dt>
             <dd>{{ fact.description }}</dd>
           </div>
-{%- endfor %}
+          {%- endfor %}
         </dl>
       </div>
     </section>
 
-
-    <!-- FLOW, Beratung zu Kontakt (Closing) -->
-    <div class="flow flow-close reveal">
-      <span class="flow-line" aria-hidden="true"></span>
-      <span class="flow-node" aria-hidden="true"></span>
-      <span class="flow-word">{{ site.kontakt.flow_intro }}</span>
-    </div>
-
-    <!-- KONTAKT -->
-    <section class="kontakt" id="kontakt" aria-labelledby="kontakt-title">
-      <div class="shell kontakt-inner reveal">
-        <p class="eyebrow">{{ site.kontakt.eyebrow }}</p>
-        <h2 class="section-title" id="kontakt-title">{{ site.kontakt.title }}</h2>
-        <p class="kontakt-text">{{ site.kontakt.text }}</p>
-        <form class="anfrage" action="mailto:{{ site.brand.email }}?subject=Soul%20Portrait%20Anfrage" method="post" enctype="text/plain" data-email="{{ site.brand.email }}">
-          <div class="anfrage-row">
-            <label class="anfrage-field"><span>Dein Name</span><input name="Name" type="text" autocomplete="name" required /></label>
-            <label class="anfrage-field"><span>E-Mail</span><input name="E-Mail" type="email" autocomplete="email" required /></label>
-          </div>
-          <label class="anfrage-field"><span>Anlass</span><input name="Anlass" type="text" placeholder="z. B. Neubeginn, Geburtstag, für mich" required /></label>
-          <label class="anfrage-field"><span>Wunschzeitraum <em>(optional)</em></span><input name="Wunschzeitraum" type="text" placeholder="z. B. im Frühjahr" /></label>
-          <label class="anfrage-field"><span>Was dich herführt <em>(optional)</em></span><textarea name="Nachricht" rows="4"></textarea></label>
-          <button class="btn btn-primary btn-lg" type="submit">{{ site.hero.cta_label or "Vorgespräch anfragen" }}</button>
-          <p class="anfrage-note">Deine Angaben öffnen sich als E-Mail in deinem Mailprogramm. Nichts wird auf dieser Seite gespeichert.</p>
-        </form>
-        <p class="kontakt-alt">Lieber direkt schreiben: <a href="mailto:{{ site.brand.email }}?subject=Soul%20Portrait%20Anfrage">{{ site.brand.email }}</a></p>
-        <button type="button" class="copy-email" data-email="{{ site.brand.email }}">
-          <span class="copy-email-label">E-Mail-Adresse kopieren</span>
-          <span class="copy-email-status" aria-live="polite"></span>
-        </button>
-        <p class="kontakt-hint">{{ site.kontakt.hint }}</p>
-        {% if site.brand.phone or (site.kontakt.channels and site.kontakt.channels.length) %}
-        <p class="kontakt-channels">
-{%- if site.brand.phone %}<a href="tel:{{ site.brand.phone }}">{{ site.brand.phone }}</a>{% endif -%}
-{%- for ch in site.kontakt.channels %}<a href="{{ ch.url }}" target="_blank" rel="noopener">{{ ch.label }}</a>{% endfor -%}
-        </p>
-        {% endif %}
+    {%- if site.formate.items and site.formate.items.length %}
+    <section class="section section-flush" id="formate" aria-labelledby="formate-title">
+      <div class="shell">
+        <div class="section-head">
+          <h2 id="formate-title">{{ site.formate.title }}</h2>
+          {% if site.formate.intro %}<p>{{ site.formate.intro }}</p>{% endif %}
+        </div>
+        <ul class="formats">
+          {%- for f in site.formate.items %}
+          <li>
+            <div>
+              <h3>{{ f.name }}</h3>
+              <p>{{ f.text }}</p>
+            </div>
+            <p class="format-meta">{% if f.duration %}<span>{{ f.duration }}</span>{% endif %}<span>{{ f.price or "Preis auf Anfrage" }}</span></p>
+            <a class="btn btn-ghost" href="/anfragen?format={{ f.name | urlencode }}" aria-label="{{ f.name }} anfragen">Anfragen</a>
+          </li>
+          {%- endfor %}
+        </ul>
       </div>
     </section>
-  </main>
+    {%- endif %}
 
-  <footer class="site-footer">
-    <div class="shell footer-grid">
-      <div class="footer-brand">
-        <span class="wordmark-name">{{ site.brand.name }}</span>
-        <span class="wordmark-sub">{{ site.brand.tagline }}</span>
-      </div>
-      <nav class="footer-nav" aria-label="Fußzeile">
-        <a href="#portfolio">Portfolio</a>
-        <a href="#ablauf">Ablauf</a>
-        <a href="#ueber">Über mich</a>
-        <a href="#kontakt">Kontakt</a>
-      </nav>
-    </div>
-
-    <!-- Pflichtangaben für DE. Bitte ergänzen. -->
-    <div class="shell footer-legal" id="impressum">
-      <details>
-        <summary>Impressum &amp; Datenschutz</summary>
-        <div class="legal-body">
-          {{ site.footer.impressum_html | safe }}
+    {%- if site.stimmen.items and site.stimmen.items.length %}
+    <section class="section section-flush" id="stimmen" aria-labelledby="stimmen-title">
+      <div class="shell">
+        <div class="section-head"><h2 id="stimmen-title">{{ site.stimmen.title or "Stimmen" }}</h2></div>
+        <div class="voices">
+          {%- for item in site.stimmen.items %}
+          <figure>
+            <blockquote>{{ item.quote }}</blockquote>
+            <figcaption>{{ item.name }}{% if item.context %}, {{ item.context }}{% endif %}</figcaption>
+          </figure>
+          {%- endfor %}
         </div>
-      </details>
-      <p class="copyright">{{ site.footer.copyright | safe }} {{ site.brand.name }} <span class="credit">{{ site.footer.credit }}</span></p>
-    </div>
-  </footer>
+      </div>
+    </section>
+    {%- endif %}
 
-  <script src="script.js" defer></script>
-</body>
-</html>
+    {%- if site.fragen.items and site.fragen.items.length %}
+    <section class="section section-flush" id="fragen" aria-labelledby="fragen-title">
+      <div class="shell split">
+        <div class="split-head">
+          <h2 id="fragen-title">{{ site.fragen.title }}</h2>
+          <a class="btn btn-ghost" href="/anfragen">{{ cta }}</a>
+        </div>
+        <div class="faq">
+          {%- for item in site.fragen.items %}
+          <details>
+            <summary>{{ item.question }}</summary>
+            <p>{{ item.answer }}</p>
+          </details>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+    {%- endif %}
+
+    <section class="section section-flush" id="ueber" aria-labelledby="ueber-title">
+      <div class="shell about">
+        <figure class="about-media" style="--natural:{{ site.about.image_width or 900 }}px">
+          {% respImg site.about.image, site.about.image_alt, "(min-width: 860px) 36vw, 92vw" %}
+        </figure>
+        <div class="about-copy">
+          <h2 id="ueber-title">{{ site.about.title }}</h2>
+          {%- for text in site.about.paragraphs %}
+          <p>{{ text }}</p>
+          {%- endfor %}
+          {% if site.about.quote %}<p class="statement">{{ site.about.quote }}</p>{% endif %}
+        </div>
+      </div>
+    </section>
+
+    <section class="section band" id="studio" aria-labelledby="studio-title">
+      <div class="shell studio">
+        <div class="studio-copy">
+          <h2 id="studio-title">{{ site.studio.title }}</h2>
+          {%- for text in site.studio.paragraphs %}
+          <p>{{ text }}</p>
+          {%- endfor %}
+          {%- set note = site.studio["note_" + studio.phase] %}
+          {% if note %}<p>{{ note }}</p>{% endif %}
+
+          {% if studio.phase == "geplant" and studio.city %}
+          <dl class="facts">
+            <div><dt>Ort</dt><dd>{{ studio.city }}</dd></div>
+            {% if studio.opening %}<div><dt>Eröffnung</dt><dd>{{ studio.opening }}</dd></div>{% endif %}
+          </dl>
+          {% endif %}
+
+          {% if studio.phase == "offen" %}
+          <dl class="facts">
+            {% if studio.hasAddress %}<div><dt>Adresse</dt><dd><address>{{ studio.street }}<br />{{ studio.zip }} {{ studio.city }}</address><a href="{{ studio.route }}" target="_blank" rel="noopener">Route planen</a></dd></div>{% endif %}
+            {% if site.studio.hours and site.studio.hours.length %}<div><dt>Zeiten</dt><dd>{% for h in site.studio.hours %}{{ h.days }}: {{ h.time }}{% if not loop.last %}<br />{% endif %}{% endfor %}</dd></div>{% endif %}
+            {% if site.studio.directions and site.studio.directions.length %}<div><dt>Anfahrt</dt><dd>{% for d in site.studio.directions %}{{ d }}{% if not loop.last %}<br />{% endif %}{% endfor %}</dd></div>{% endif %}
+          </dl>
+          <a class="btn btn-primary" href="/anfragen">{{ cta }}</a>
+          {% endif %}
+
+          {% if studio.waitlist %}
+          <form class="interest" action="/api/anfrage" method="post" data-email="{{ site.brand.email }}">
+            <h3>{{ site.studio.interest_title or "Wo soll der Raum entstehen?" }}</h3>
+            <p>{{ site.studio.interest_text }}</p>
+            <input type="hidden" name="art" value="interesse" />
+            <p class="hp" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off" /></label></p>
+            <div class="interest-row">
+              <label class="field"><span>Dein Ort</span><input name="ort" type="text" autocomplete="address-level2" maxlength="120" required /></label>
+              <label class="field"><span>E-Mail</span><input name="email" type="email" autocomplete="email" maxlength="200" required /></label>
+              <button class="btn btn-primary" type="submit">{{ site.studio.interest_button or "Ort eintragen" }}</button>
+            </div>
+            <p class="form-status" role="status"></p>
+            <p class="fine">Nur für diese eine Nachricht, jederzeit widerrufbar. {% if site.footer.datenschutz_html %}<a href="/datenschutz">Datenschutz</a>{% endif %}</p>
+          </form>
+          {% endif %}
+        </div>
+        <figure class="studio-media">
+          {% respImg site.studio.image, site.studio.image_alt, "(min-width: 860px) 42vw, 92vw" %}
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="kontakt" aria-labelledby="kontakt-title">
+      <div class="shell closing">
+        <h2 id="kontakt-title">{{ site.kontakt.title }}</h2>
+        <div>
+          <p class="closing-text">{{ site.kontakt.text }}</p>
+          <a class="btn btn-primary" href="/anfragen">{{ cta }}</a>
+          <p class="fine">{{ site.kontakt.hint }}</p>
+          <p class="direct">Oder direkt: <a href="mailto:{{ site.brand.email }}">{{ site.brand.email }}</a> <button type="button" class="copy" data-copy="{{ site.brand.email }}" hidden>Adresse kopieren</button></p>
+        </div>
+      </div>
+    </section>
+{% endblock %}

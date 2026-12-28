@@ -2,79 +2,77 @@
   "brand": {
     "name": "Lilia Belz",
     "tagline": "Soul Portraits",
-    "email": "hallo@liljabelz.de"
+    "discipline": "Porträtfotografie",
+    "role": "Porträtfotografin",
+    "email": "hallo@liljabelz.de",
+    "phone": "",
+    "logo": ""
   },
   "meta": {
     "title": "Lilia Belz | Soul Portraits",
-    "description": "Soul Portraits von Lilia Belz. Keine gewöhnliche Fotosession, sondern eine Begegnung, in der du dir selbst wieder näherkommst. Feinfühlige, ehrliche Porträtfotografie.",
+    "description": "Porträtfotografie von Lilia Belz, die mit einem Gespräch beginnt. Zwei bis drei Stunden in Ruhe, ohne Posieren, bis ein Bild entsteht, in dem du dich wiedererkennst.",
     "site_url": "https://soulportraits-six.vercel.app",
-    "theme_color": "#f4efe7",
+    "theme_color": "#fbfaf7",
     "og_title": "Lilia Belz | Soul Portraits",
     "og_description": "Eine Begegnung vor der Kamera, in der du dich noch einmal neu siehst. Feinfühlige Porträtfotografie von Lilia Belz.",
     "og_image_alt": "Schriftbild auf hellem Papier: „Gesehen werden, wie du wirklich bist.“ — Soul Portraits, Lilia Belz",
     "twitter_description": "Eine Begegnung vor der Kamera, in der du dich noch einmal neu siehst."
   },
   "hero": {
-    "eyebrow": "Soul Portraits, Fotografie von Lilia Belz",
     "title_line1": "Gesehen werden,",
     "title_line2": "wie du wirklich bist.",
-    "lead": "Ein Soul Portrait ist keine gewöhnliche Fotosession. Es ist eine Begegnung, in der du dir selbst wieder näherkommst, ehrlich, ruhig und ohne Eile.",
+    "lead": "Porträtfotografie, die mit einem Gespräch beginnt. Wir nehmen uns zwei bis drei Stunden, ohne Posieren und ohne Eile, bis ein Bild entsteht, in dem du dich wiedererkennst.",
     "cta_label": "Vorgespräch anfragen",
     "cta_note": "Unverbindlich, persönlich oder per Telefon.",
     "image": "images/averie-woodard-4nulm-juyfo-unsplash-522f61.webp",
     "image_width": 1920,
     "image_height": 1280,
-    "image_alt": "Platzhalter – hier ein eigenes Foto einsetzen",
+    "image_alt": "Frau mit langem, gewelltem Haar vor einer rosafarbenen Wand, den Blick ruhig in die Kamera gerichtet",
     "greeting_enabled": false,
     "greeting_template": "Schön, dass du hier bist, {name}."
   },
   "intro": {
-    "eyebrow": "Worum es geht",
     "paragraphs": [
       "Die meisten von uns kennen das Gefühl, sich auf Fotos nicht wiederzuerkennen. Ein Soul Portrait beginnt deshalb nicht bei der Kamera, sondern bei dir, bei dem, was sichtbar werden möchte, sobald du dich sicher fühlst.",
-      "Ich nehme mir Zeit. Wir reden, atmen, lassen den Moment kommen. Und irgendwann entsteht dieser eine Blick, in dem du dich wiedererkennst, vielleicht zum ersten Mal seit Langem. Das ist kein Ergebnis, das ist eine kleine Befreiung."
+      "Ich nehme mir Zeit. Wir reden, atmen, lassen den Moment kommen. Und irgendwann entsteht dieser eine Blick, in dem du dich wiedererkennst, vielleicht zum ersten Mal seit Langem."
     ]
   },
   "portfolio": {
-    "eyebrow": "Portfolio",
     "title": "Eine Auswahl",
     "note": "Bilder aus vergangenen Serien und Begegnungen. Dein eigenes Porträt entsteht ganz neu, gemeinsam.",
-    "flow_intro": "Sieh, was in solchen Momenten entsteht",
     "items": [
       {
         "image": "images/brooke-cagle-cyrlcwtduwe-unsplash-506791.webp",
         "width": 1920,
         "height": 1280,
-        "alt": "Platzhalter – hier ein eigenes Foto einsetzen",
+        "alt": "Mann mit Sonnenbrille und rostrotem Hemd vor einer hellen Lamellenwand, eine Hand im Haar",
         "placeholder": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAVACADASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAMEAgX/xAAmEAABAwMCBQUAAAAAAAAAAAABAAIDBBEhErETIjFRYQUGQXGC/8QAFgEBAQEAAAAAAAAAAAAAAAAAAAEC/8QAGREAAwEBAQAAAAAAAAAAAAAAAAERAjFB/9oADAMBAAIRAxEAPwDrVUjeE4C+bbrb36WlxNgBcqWpPIfzus1lYY5m00bbveMnsDhSxlSo+KpjkdqIILbGzhm2c2UlRbjm2bkBQ6Zm1jqaKNgDCHGQCxAHx56qx5AkJN/BWG6jUjHVJ5D9N3UQOv3A4HoLbBCFX0Y4WTMDPUmuHV8ZBS5hlw7FCE0F4f/Z"
-      },
-      {
-        "image": "images/brooke-cagle-wkokidnt14w-unsplash-4a3e95.webp",
-        "width": 1920,
-        "height": 1280,
-        "alt": "Platzhalter – hier ein eigenes Foto einsetzen",
-        "placeholder": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAVACADASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAYDBAUC/8QAKhAAAQMDAgILAQAAAAAAAAAAAQIDIQAEEQUSYXEGFiIxQUNRUpGS0cH/xAAWAQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAaEQEBAAIDAAAAAAAAAAAAAAAAAQIRITFB/9oADAMBAAIRAxEAPwBQMyVCpbZhy6eDLRBWvPDummPqvaiC89nmPyokaRa292hthbi3jGFYKRHKKlWTZffacYeU06cLTBFcAxKq306VZXdytKy60vO0BJTtOIiOFWR0Wtj5r32H5Sclmmq7bZUkh10Zg9s+hrO0ok6u7kk53CZxjaP7RRU9J1VNSlHUWm9xCVuqMGRPh80xIYT73PuaKKYtZv/Z"
-      },
-      {
-        "image": "images/courtney-cook-tszo17r3m0s-unsplash-085bf2.webp",
-        "width": 1600,
-        "height": 2400,
-        "alt": "Platzhalter – hier ein eigenes Foto einsetzen",
-        "placeholder": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAwACADASIAAhEBAxEB/8QAGQAAAwEBAQAAAAAAAAAAAAAABAUGAgMB/8QAKhAAAgICAQIFAgcAAAAAAAAAAQIDEQAhBBJBBRMxUWEUgSIjMrHB8PH/xAAWAQEBAQAAAAAAAAAAAAAAAAABAgD/xAAZEQEBAQEBAQAAAAAAAAAAAAABAAIRITH/2gAMAwEAAhEDEQA/AKyVWYfhAOjo98GmnKJSxktXajhZ2MVyTCMkykite94NRYQSO5Y2gNH5O93nbkrI0QEL9DWN1eYjlSUdSEMCD6fBGdZuoxfl/qBH75g8jT7EryFYGiLHvrJ/xTmE84rGUVRZLODVj2/vtjBZSfXQvV5O+JtyX5SPVKhOh6DDVWeHs34EqfUk9TEyC+qqDDtQ/nGNFiaJ+DWIOCWnnSRphcYoC+xI7fbHMU4dylgMtG+2zjkUjadvOTEywSMDsKT6YkE0STnzwzowLJ8nd+v2ylbpZN+hGI+ZwWl4UyhQPLJaNurdd8vJ2jTyFATicpngKssoVgG1rerxj4WfPd5Fsox1fYf7k9x4z4hNHx0faJRYHsCb+28q/DoUgDIhtVFDvrE+UN//2Q=="
       },
       {
         "image": "images/filipp-romanovski-cgkynn3uuvo-unsplash-60a37e.webp",
         "width": 1600,
         "height": 2400,
-        "alt": "Platzhalter – hier ein eigenes Foto einsetzen",
+        "alt": "Frau mit dunklen Locken vor gelber Wand, das Gesicht im seitlichen Licht",
         "placeholder": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAwACADASIAAhEBAxEB/8QAGQAAAwEBAQAAAAAAAAAAAAAAAwQGBQIA/8QAKhAAAgEDAgUDBAMAAAAAAAAAAQIDAAQRBRITITFBcSIyUQYUgZHR4fD/xAAYAQADAQEAAAAAAAAAAAAAAAAAAQMEAv/EABsRAAMBAAMBAAAAAAAAAAAAAAABAhEDEiEi/9oADAMBAAIRAxEAPwDuvGRU9zAeTXd0BbWDXWdwXkVHzU/9he36tdRRkQZxuY1imOxobwo4blc7VcHwaFKd0jMe5qUYTWlwpLbXXpVFZSPNBxHJIJ9ORzxS5I6rQmtBayLmOBlAIjfA803p1y0dhb25lCowzjHT0/zVELaC+shFKu5CO1Y2oaObZc2zgxRjmmeYq0ppC1b6Yep20bEM8i+kkswGM0TRZJJIGDY4aYVT81xeWxuoghYJhu4p6zthaW/DDBhnOcYrjla64NL0FqWqzWtmYopCvFODg8wO+Kf+m54H010eZFPEJYMwBIwP7qc1shpokz0BP+/VIpMduwVbjXySp+m/rWoWlrOUtmWd++DyX896U03VWmmEMqgbvaV7VhscmjWLbb2A8/eOnmnUJywVvT//2Q=="
+      },
+      {
+        "image": "images/courtney-cook-tszo17r3m0s-unsplash-085bf2.webp",
+        "width": 1600,
+        "height": 2400,
+        "alt": "Lachende Frau mit blondem Haar und Jeansjacke im hellen Tageslicht",
+        "placeholder": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAwACADASIAAhEBAxEB/8QAGQAAAwEBAQAAAAAAAAAAAAAABAUGAgMB/8QAKhAAAgICAQIFAgcAAAAAAAAAAQIDEQAhBBJBBRMxUWEUgSIjMrHB8PH/xAAWAQEBAQAAAAAAAAAAAAAAAAABAgD/xAAZEQEBAQEBAQAAAAAAAAAAAAABAAIRITH/2gAMAwEAAhEDEQA/AKyVWYfhAOjo98GmnKJSxktXajhZ2MVyTCMkykite94NRYQSO5Y2gNH5O93nbkrI0QEL9DWN1eYjlSUdSEMCD6fBGdZuoxfl/qBH75g8jT7EryFYGiLHvrJ/xTmE84rGUVRZLODVj2/vtjBZSfXQvV5O+JtyX5SPVKhOh6DDVWeHs34EqfUk9TEyC+qqDDtQ/nGNFiaJ+DWIOCWnnSRphcYoC+xI7fbHMU4dylgMtG+2zjkUjadvOTEywSMDsKT6YkE0STnzwzowLJ8nd+v2ylbpZN+hGI+ZwWl4UyhQPLJaNurdd8vJ2jTyFATicpngKssoVgG1rerxj4WfPd5Fsox1fYf7k9x4z4hNHx0faJRYHsCb+28q/DoUgDIhtVFDvrE+UN//2Q=="
+      },
+      {
+        "image": "images/brooke-cagle-wkokidnt14w-unsplash-4a3e95.webp",
+        "width": 1920,
+        "height": 1280,
+        "alt": "Mann mit Sonnenbrille und rostrotem Hemd vor dunklem Hintergrund, frontal",
+        "placeholder": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAVACADASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAYDBAUC/8QAKhAAAQMDAgILAQAAAAAAAAAAAQIDIQAEEQUSYXEGFiIxQUNRUpGS0cH/xAAWAQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAaEQEBAAIDAAAAAAAAAAAAAAAAAQIRITFB/9oADAMBAAIRAxEAPwBQMyVCpbZhy6eDLRBWvPDummPqvaiC89nmPyokaRa292hthbi3jGFYKRHKKlWTZffacYeU06cLTBFcAxKq306VZXdytKy60vO0BJTtOIiOFWR0Wtj5r32H5Sclmmq7bZUkh10Zg9s+hrO0ok6u7kk53CZxjaP7RRU9J1VNSlHUWm9xCVuqMGRPh80xIYT73PuaKKYtZv/Z"
       }
     ]
   },
   "ablauf": {
-    "eyebrow": "Der Ablauf",
     "title": "Wie eine Begegnung entsteht",
-    "flow_intro": "So entsteht ein solches Bild",
     "steps": [
       {
         "title": "Das Vorgespräch",
@@ -90,42 +88,7 @@
       }
     ]
   },
-  "raum": {
-    "eyebrow": "Der Raum",
-    "title": "Ein Ort, an dem du ankommen darfst",
-    "flow_intro": "Und der Ort, an dem all das geschehen darf",
-    "paragraphs": [
-      "Bevor ein ehrliches Bild entstehen kann, braucht es einen Ort, der nichts von dir will. Einen Raum mit weichem Tageslicht, in dem die Zeit etwas langsamer geht und niemand zusieht außer wir beide.",
-      "Kein steriles Studio, sondern ein ruhiger, warmer Rahmen, in dem du den Mantel ablegen und durchatmen kannst. Oft beginnt genau hier das, was später im Porträt sichtbar wird."
-    ],
-    "image_detail": {
-      "image": "images/william-f-santos-d64dyuuszgs-unsplash-90dfb6.webp",
-      "width": 2400,
-      "height": 1600,
-      "alt": "Platzhalter – hier ein eigenes Foto einsetzen"
-    },
-    "image_main": {
-      "image": "images/zack-yeo-y5xvckwairw-unsplash-575a8a.webp",
-      "width": 1920,
-      "height": 1281,
-      "alt": "Platzhalter – hier ein eigenes Foto einsetzen"
-    }
-  },
-  "about": {
-    "eyebrow": "Über mich",
-    "title": "Lilia Belz",
-    "image": "images/31b29d7d5607ff90fa07221c0e421cd2-923e21.webp",
-    "image_width": 280,
-    "image_height": 280,
-    "image_alt": "Platzhalter – hier ein eigenes Foto einsetzen",
-    "paragraphs": [
-      "Ich fotografiere Menschen, weil mich interessiert, wer sie wirklich sind, nicht, wie sie auszusehen haben. Mich berührt der Moment, in dem jemand die Schultern senkt, kurz vergisst, beobachtet zu werden, und einfach da ist.",
-      "Ich arbeite ruhig, aufmerksam und ohne Wertung. Viele sagen mir hinterher, sie hätten sich selten so wohl und so gesehen gefühlt. Genau dafür mache ich das."
-    ],
-    "quote": "Ein gutes Porträt zeigt nicht, wie du aussiehst. Es zeigt, wie es sich anfühlt, du zu sein."
-  },
   "beratung": {
-    "eyebrow": "Begleitung & Rahmen",
     "title": "Persönlich, in Ruhe, mit Bedacht",
     "intro": "Jedes Soul Portrait ist individuell. Ich begleite nur wenige Menschen pro Woche, in der Regel an einem festen Tag, mit Raum für zwei bis vier Begegnungen. So bleibt jede Sitzung unaufgeregt und ganz dir gewidmet.",
     "facts": [
@@ -147,8 +110,12 @@
       }
     ]
   },
+  "formate": {
+    "title": "Formate",
+    "intro": "",
+    "items": []
+  },
   "fragen": {
-    "eyebrow": "Fragen",
     "title": "Was du vielleicht gerade denkst",
     "items": [
       {
@@ -164,6 +131,10 @@
         "answer": "Genau dafür ist die Begegnung da; wir haben Zeit, und nichts muss."
       },
       {
+        "question": "„Wer bekommt meine Bilder zu sehen?“",
+        "answer": "Zuerst nur du. Zeigen darf ich sie anderen nur, wenn du ausdrücklich zustimmst."
+      },
+      {
         "question": "„Wie lange dauert es, bis ich meine Bilder sehe?“",
         "answer": "In der Regel zwei bis drei Wochen; sorgfältig ausgewählt und behutsam bearbeitet."
       },
@@ -173,25 +144,90 @@
       }
     ]
   },
+  "stimmen": {
+    "title": "",
+    "items": []
+  },
+  "about": {
+    "title": "Lilia Belz",
+    "image": "images/31b29d7d5607ff90fa07221c0e421cd2-923e21.webp",
+    "image_width": 280,
+    "image_height": 280,
+    "image_alt": "Frau mit kurzem braunem Haar und weißer Bluse, den Arm auf das Knie gestützt",
+    "paragraphs": [
+      "Ich fotografiere Menschen, weil mich interessiert, wer sie wirklich sind, nicht, wie sie auszusehen haben. Mich berührt der Moment, in dem jemand die Schultern senkt, kurz vergisst, beobachtet zu werden, und einfach da ist.",
+      "Ich arbeite ruhig, aufmerksam und ohne Wertung. Viele sagen mir hinterher, sie hätten sich selten so wohl und so gesehen gefühlt. Genau dafür mache ich das."
+    ],
+    "quote": "Ein gutes Porträt zeigt nicht, wie du aussiehst. Es zeigt, wie es sich anfühlt, du zu sein."
+  },
+  "studio": {
+    "phase": "vorstellung",
+    "title": "Ein Ort, an dem du ankommen darfst",
+    "paragraphs": [
+      "Bevor ein ehrliches Bild entstehen kann, braucht es einen Ort, der nichts von dir will: weiches Tageslicht, ein ruhiger, warmer Rahmen, in dem du den Mantel ablegen und durchatmen kannst, und niemand, der zusieht, außer uns beiden."
+    ],
+    "note_vorstellung": "Einen festen Raum gibt es noch nicht. Im Moment treffen wir uns dort, wo du dich wohlfühlst, drinnen wie draußen.",
+    "note_geplant": "Der Raum ist gefunden und wird gerade eingerichtet. Bis dahin treffen wir uns dort, wo du dich wohlfühlst.",
+    "note_offen": "",
+    "image": "images/kouji-tsuru-njwa0lpiabi-unsplash-12ddf3.webp",
+    "image_width": 1600,
+    "image_height": 2400,
+    "image_alt": "Ruhiger Raum mit Holzanrichte, Wasserkaraffe, getrockneten Blumen und warmem Lampenlicht",
+    "city": "",
+    "opening": "",
+    "street": "",
+    "zip": "",
+    "hours": [],
+    "directions": [],
+    "map_url": "",
+    "interest_enabled": true,
+    "interest_title": "Wo soll der Raum entstehen?",
+    "interest_text": "Nenn mir deinen Ort. Ich schreibe dir, sobald es ein Studio in deiner Nähe gibt, sonst nichts.",
+    "interest_button": "Ort eintragen"
+  },
+  "anfrage": {
+    "title": "Vorgespräch anfragen",
+    "text": "Drei kurze Schritte. Danach melde ich mich, und wir sprechen in Ruhe miteinander, persönlich oder per Telefon.",
+    "anlass_question": "Was führt dich her?",
+    "anlass_options": [
+      "Einfach für mich",
+      "Ein Neubeginn",
+      "Ein Geburtstag oder Jubiläum",
+      "Für meine Arbeit",
+      "Als Geschenk für jemanden",
+      "Etwas anderes"
+    ],
+    "raum_question": "Wo möchtest du fotografiert werden?",
+    "raum_options": [
+      "In einem ruhigen Raum",
+      "Draußen",
+      "Bei mir zu Hause",
+      "Das besprechen wir"
+    ],
+    "zeit_question": "Wann passt es dir?",
+    "zeit_options": [
+      "So bald wie möglich",
+      "In den nächsten drei Monaten",
+      "Später",
+      "Das weiß ich noch nicht"
+    ],
+    "danke_title": "Deine Nachricht ist da.",
+    "danke_text": "Danke für dein Vertrauen. Ich lese sie in Ruhe und melde mich bei dir."
+  },
   "kontakt": {
-    "eyebrow": "Kontakt",
     "title": "Lass uns beginnen",
-    "flow_intro": "Wenn du bereit bist, dich neu zu sehen",
     "text": "Wenn du spürst, dass jetzt ein guter Moment ist, dich neu zu sehen, freue ich mich auf deine Nachricht. Erzähl mir kurz, wer du bist und was dich herführt. Den Rest finden wir gemeinsam.",
     "hint": "Antwort meist innerhalb von zwei bis drei Tagen.",
     "channels": []
   },
   "footer": {
-    "impressum_html": "<p class=\"legal-note\">Platzhalter-Gerüst nach deutschem Recht (§ 5 DDG, DSGVO). Vor Veröffentlichung alle [eckigen Klammern] mit echten Angaben ersetzen, nicht zutreffende Absätze entfernen und das Ergebnis rechtlich prüfen lassen — diese Vorlage ist keine Rechtsberatung.</p>\n<h3>Impressum</h3>\n<p><strong>Angaben gemäß § 5 DDG</strong><br />\nLilia Belz<br />\n[Straße und Hausnummer]<br />\n[PLZ Ort]<br />\nDeutschland</p>\n<p><strong>Kontakt</strong><br />\nE-Mail: [E-Mail-Adresse]<br />\nTelefon: [optional]</p>\n<p><strong>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</strong><br />\nLilia Belz (Anschrift wie oben)</p>\n<p><strong>Umsatzsteuer</strong><br />\n[USt-IdNr. gemäß § 27 a UStG, falls vorhanden — andernfalls diesen Absatz löschen]</p>\n<p><strong>EU-Streitschlichtung</strong><br />\nPlattform der EU-Kommission zur Online-Streitbeilegung: <a href=\"https://ec.europa.eu/consumers/odr/\" target=\"_blank\" rel=\"noopener\">ec.europa.eu/consumers/odr</a>. Wir sind nicht verpflichtet und nicht bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>\n<h3>Datenschutzerklärung</h3>\n<p><strong>Verantwortliche Stelle</strong><br />\nVerantwortlich im Sinne der DSGVO ist die im Impressum genannte Stelle.</p>\n<p><strong>Hosting und Server-Logfiles</strong><br />\nDiese Website wird bei [Hosting-Anbieter, z. B. Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, USA] gehostet. Beim Seitenaufruf verarbeitet der Anbieter technisch notwendige Zugriffsdaten (u. a. IP-Adresse, Datum und Uhrzeit, abgerufene Datei) in Server-Logfiles. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (stabiler und sicherer Betrieb der Website).</p>\n<p><strong>Web-Schriftarten</strong><br />\nDie verwendeten Schriftarten werden lokal von diesem Server ausgeliefert (selbst gehostet). Es werden dabei keine Daten an Dritte wie Google Fonts übertragen.</p>\n<p><strong>Kontaktaufnahme</strong><br />\nNimmst du per E-Mail Kontakt auf, werden deine Angaben zur Bearbeitung der Anfrage gespeichert (Art. 6 Abs. 1 lit. b und f DSGVO) und gelöscht, sobald sie nicht mehr erforderlich sind.</p>\n<p><strong>Cookies und Tracking</strong><br />\nDiese Seite setzt keine Cookies und verwendet keine Analyse- oder Tracking-Dienste.</p>\n<p><strong>Deine Rechte</strong><br />\nDu hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde.</p>\n<p><strong>SSL/TLS-Verschlüsselung</strong><br />\nDiese Seite nutzt aus Sicherheitsgründen eine TLS-Verschlüsselung (erkennbar an https:// in der Adresszeile).</p>\n<p class=\"legal-note\">Stand: [Monat Jahr]. Dieses Gerüst ist ein Ausgangspunkt und ersetzt keine individuelle Rechtsberatung.</p>",
-    "copyright": "&copy; 2026",
+    "impressum_html": "<p><strong>Angaben gemäß § 5 DDG</strong><br />\nLilia Belz<br />\n[Straße und Hausnummer]<br />\n[PLZ Ort]<br />\nDeutschland</p>\n<p><strong>Kontakt</strong><br />\nE-Mail: [E-Mail-Adresse]<br />\nTelefon: [optional]</p>\n<p><strong>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</strong><br />\nLilia Belz (Anschrift wie oben)</p>\n<p><strong>Umsatzsteuer</strong><br />\n[USt-IdNr. gemäß § 27 a UStG, falls vorhanden — andernfalls diesen Absatz löschen]</p>\n<p><strong>Verbraucherstreitbeilegung</strong><br />\nWir sind nicht verpflichtet und nicht bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>",
+    "datenschutz_html": "<p><strong>Verantwortliche Stelle</strong><br />\nVerantwortlich im Sinne der DSGVO ist die im Impressum genannte Stelle.</p>\n<p><strong>Hosting und Server-Logfiles</strong><br />\nDiese Website wird bei [Hosting-Anbieter, z. B. Vercel Inc., 340 S Lemon Ave #4133, Walnut, CA 91789, USA] gehostet. Beim Seitenaufruf verarbeitet der Anbieter technisch notwendige Zugriffsdaten (u. a. IP-Adresse, Datum und Uhrzeit, abgerufene Datei) in Server-Logfiles. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (stabiler und sicherer Betrieb der Website).</p>\n<p><strong>Web-Schriftarten</strong><br />\nDie verwendeten Schriftarten werden lokal von diesem Server ausgeliefert (selbst gehostet). Es werden dabei keine Daten an Dritte wie Google Fonts übertragen.</p>\n<p><strong>Anfrage und Kontaktaufnahme</strong><br />\nWenn du eine Anfrage sendest oder per E-Mail schreibst, verarbeite ich deine Angaben, um dir zu antworten und ein Vorgespräch zu vereinbaren (Art. 6 Abs. 1 lit. b DSGVO). Über das Formular gesendete Angaben werden bei [Speicher-Anbieter, z. B. Upstash Inc., Region EU] gespeichert und per E-Mail über [Versand-Anbieter, z. B. Resend] an mich zugestellt. Sie werden gelöscht, sobald sie nicht mehr erforderlich sind, spätestens automatisch nach zwölf Monaten. Ist der direkte Versand nicht verfügbar, öffnet sich stattdessen dein eigenes Mailprogramm.</p>\n<p><strong>Schutz vor Missbrauch</strong><br />\nUm massenhafte Einsendungen zu verhindern, wird deine IP-Adresse beim Absenden als gekürzter Hash-Wert für eine Stunde gespeichert (Art. 6 Abs. 1 lit. f DSGVO).</p>\n<p><strong>Interesse am Studio</strong><br />\nTrägst du deinen Ort und deine E-Mail-Adresse ein, nutze ich beides nur, um dich über die Eröffnung eines Studios in deiner Nähe zu informieren (Einwilligung, Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie jederzeit per E-Mail widerrufen, dann werden die Angaben gelöscht, spätestens automatisch nach 24 Monaten.</p>\n<p><strong>Cookies und Tracking</strong><br />\nDiese Seite setzt keine Cookies und verwendet keine Analyse- oder Tracking-Dienste.</p>\n<p><strong>Deine Rechte</strong><br />\nDu hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde.</p>\n<p><strong>SSL/TLS-Verschlüsselung</strong><br />\nDiese Seite nutzt aus Sicherheitsgründen eine TLS-Verschlüsselung (erkennbar an https:// in der Adresszeile).</p>\n<p>Stand: [Monat Jahr]</p>",
     "credit": ""
   },
   "notfound": {
     "title": "Diese Seite gibt es nicht.",
     "text": "Aber dich gibt es.",
     "link_label": "Zur Startseite"
-  },
-  "stimmen": {
-    "items": []
   }
 }

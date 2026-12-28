@@ -4,75 +4,40 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex" />
-  <title>Inhalte verwalten</title>
+  <title>Verwaltung</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/admin/admin.css" />
 </head>
 <body>
-  <div class="wrap">
-    <header class="bar">
-      <div class="brand">
-        <span class="brand-name" id="brand-name">Website</span>
-        <span class="brand-sub">Inhalte verwalten</span>
-      </div>
-      <div class="bar-actions">
-        <a id="view-site" class="ghost view-site" href="/" target="_blank" rel="noopener" hidden>
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M14 4h6v6" />
-            <path d="M20 4 11 13" />
-            <path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5" />
-          </svg>
-          Website ansehen
-        </a>
-        <button id="logout" class="ghost" hidden>Abmelden</button>
-      </div>
+  <p id="boot" class="boot">Lädt …</p>
+
+  <main id="login" class="login" hidden>
+    <h1>Anmelden</h1>
+    <p id="login-note" class="muted">Hier verwaltest du Inhalte, Anfragen und das Studio.</p>
+    <form id="login-form" novalidate>
+      <label class="field">E-Mail<input type="email" name="email" autocomplete="username" required /></label>
+      <label class="field">Passwort<input type="password" name="password" autocomplete="current-password" required /></label>
+      <p id="login-error" class="error" role="alert" hidden></p>
+      <button type="submit" class="btn primary">Anmelden</button>
+    </form>
+  </main>
+
+  <div id="app" class="app" hidden>
+    <header class="side">
+      <p class="side-brand" id="brand-name">Website</p>
+      <nav id="nav" aria-label="Bereiche"></nav>
+      <label class="nav-select field">Bereich<select id="nav-select"></select></label>
+      <p class="side-links">
+        <a href="/" target="_blank" rel="noopener">Website ansehen</a>
+        <button id="logout" class="link" type="button">Abmelden</button>
+      </p>
     </header>
-
-    <!-- LOGIN -->
-    <section id="login" class="card" hidden>
-      <h1>Anmelden</h1>
-      <p class="muted">Melde dich an, um die Inhalte der Website zu bearbeiten.</p>
-      <form id="login-form" novalidate>
-        <label>E-Mail
-          <input type="email" name="email" autocomplete="username" required />
-        </label>
-        <label>Passwort
-          <input type="password" name="password" autocomplete="current-password" required />
-        </label>
-        <p id="login-error" class="error" hidden></p>
-        <button type="submit" class="primary">Anmelden</button>
-      </form>
-    </section>
-
-    <!-- EDITOR -->
-    <section id="editor" hidden>
-      <div id="fields"></div>
-      <div class="actions">
-        <button id="save" class="primary">Speichern</button>
-        <span id="status" class="status" aria-live="polite"></span>
-      </div>
-      <p class="muted small">Nach dem Speichern wird die Website automatisch neu veröffentlicht (kann ein bis zwei Minuten dauern).</p>
-      <div class="editor-footer">
-        <a class="ghost view-site" href="/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M14 4h6v6" />
-            <path d="M20 4 11 13" />
-            <path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5" />
-          </svg>
-          Website ansehen
-        </a>
-      </div>
-    </section>
-
-    <div id="boot" class="muted">Lädt …</div>
+    <main class="panel" id="panel" tabindex="-1"></main>
+    <div class="savebar" id="savebar" hidden>
+      <p id="status" role="status"></p>
+      <button id="save" class="btn primary" type="button">Speichern</button>
+    </div>
   </div>
-
-  <button id="to-top" class="to-top" type="button" aria-label="Nach oben" title="Nach oben" hidden>
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M12 19V5" />
-      <path d="m5 12 7-7 7 7" />
-    </svg>
-  </button>
 
   <script src="/admin/admin.js" defer></script>
 </body>

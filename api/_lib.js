@@ -266,6 +266,9 @@ async function readBody(req) {
   const chunks = [];
   for await (const chunk of req) chunks.push(chunk);
   const raw = Buffer.concat(chunks).toString("utf8");
+  if (String(req.headers["content-type"] || "").includes("application/x-www-form-urlencoded")) {
+    return Object.fromEntries(new URLSearchParams(raw));
+  }
   return raw ? JSON.parse(raw) : {};
 }
 
@@ -280,6 +283,8 @@ module.exports = {
   loginBlocked,
   loginFailed,
   loginSucceeded,
+  kvCreds,
+  kvPipe,
   readContent,
   readPublicContent,
   writeContent,

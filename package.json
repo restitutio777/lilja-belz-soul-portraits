@@ -5,7 +5,9 @@
   "description": "Editorial one-page portfolio for portrait photographers. Static site (Eleventy) rendered from a single content file.",
   "scripts": {
     "dev": "eleventy --serve",
-    "build": "eleventy"
+    "dev:full": "node tools/dev-server.js",
+    "build": "eleventy",
+    "test": "node --test tests/*.test.js"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.0.0"

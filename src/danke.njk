@@ -1,0 +1,16 @@
+---
+permalink: /danke.html
+path: /danke
+title: Danke
+noindex: true
+bare: true
+---
+{% extends "base.njk" %}
+{% block content %}
+    <div class="shell message">
+      <h1>{{ site.anfrage.danke_title or "Deine Nachricht ist da." }}</h1>
+      <p>{{ site.anfrage.danke_text }}</p>
+      {% if site.kontakt.hint %}<p>{{ site.kontakt.hint }}</p>{% endif %}
+      <a class="btn btn-ghost" href="/">Zur Startseite</a>
+    </div>
+{% endblock %}

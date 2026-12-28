@@ -1,98 +1,70 @@
 // Eleventy config. Renders the static site from src/ into _site/.
-// Content lives in src/_data/site.json (a custom editing backend will write to it).
+// All content lives in src/_data/site.json, edited via /admin.
 const Image = require("@11ty/eleventy-img");
 const path = require("path");
+const { galleryRows, studioInfo, istPlatzhalter, jsonScript, escapeAttr } = require("./tools/site-helpers");
 
-// Generate srcset variants for a local image path (e.g. "images/foo.webp").
-// Returns <img> with srcset/sizes/width/height/alt and appropriate loading attrs.
-async function respImg(src, alt, sizes, lazy = true, fetchpriority = null) {
-  if (!src) return "";
-
-  const fullSrc = path.join("src", src);
-
-  let metadata;
+// Responsive WebP variants for a local image path (e.g. "images/foo.webp").
+// Returns null when the file is missing, so a build never breaks on content.
+async function variants(src) {
+  if (!src) return null;
   try {
-    metadata = await Image(fullSrc, {
+    const metadata = await Image(path.join("src", src), {
       widths: [480, 800, 1200, 1600],
       formats: ["webp"],
       outputDir: "./_site/images/",
       urlPath: "/images/",
       filenameFormat(id, srcPath, width, format) {
-        const name = path.basename(srcPath, path.extname(srcPath));
-        return `${name}-${width}w.${format}`;
+        return `${path.basename(srcPath, path.extname(srcPath))}-${width}w.${format}`;
       },
     });
+    return metadata.webp;
   } catch {
-    // Image not yet uploaded (e.g. placeholder path) — fall back to plain img.
-    const loadAttr = lazy ? ' loading="lazy"' : "";
-    const prioAttr = fetchpriority ? ` fetchpriority="${fetchpriority}"` : "";
-    return `<img src="${src}" alt="${alt}"${loadAttr}${prioAttr} decoding="async" />`;
+    return null;
   }
+}
 
-  const imgs = metadata.webp;
+async function respImg(src, alt, sizes, lazy = true, fetchpriority = null) {
+  if (!src) return "";
+  const imgs = await variants(src);
+  const attrs = [`alt="${escapeAttr(alt)}"`, `decoding="async"`];
+  if (lazy) attrs.push(`loading="lazy"`);
+  if (fetchpriority) attrs.push(`fetchpriority="${fetchpriority}"`);
+  if (!imgs) return `<img src="/${escapeAttr(src)}" ${attrs.join(" ")} />`;
   const largest = imgs[imgs.length - 1];
-  const srcset = imgs.map((i) => i.srcset).join(", ");
-
-  const parts = [
-    `src="${largest.url}"`,
-    `srcset="${srcset}"`,
-    `sizes="${sizes}"`,
-    `width="${largest.width}"`,
-    `height="${largest.height}"`,
-    `alt="${alt}"`,
-    `decoding="async"`,
-    lazy ? `loading="lazy"` : null,
-    fetchpriority ? `fetchpriority="${fetchpriority}"` : null,
-  ].filter(Boolean);
-
-  return `<img ${parts.join(" ")} />`;
+  return `<img src="${largest.url}" srcset="${imgs.map((i) => i.srcset).join(", ")}" sizes="${sizes}" width="${largest.width}" height="${largest.height}" ${attrs.join(" ")} />`;
 }
 
 module.exports = function (eleventyConfig) {
   eleventyConfig.addAsyncShortcode("respImg", respImg);
 
-  // Expose srcset string for use in <link rel="preload imagesrcset=...>.
-  eleventyConfig.addAsyncFilter("srcsetFor", async function (src) {
-    if (!src) return "";
-    const fullSrc = path.join("src", src);
-    try {
-      const metadata = await Image(fullSrc, {
-        widths: [480, 800, 1200, 1600],
-        formats: ["webp"],
-        outputDir: "./_site/images/",
-        urlPath: "/images/",
-        filenameFormat(id, srcPath, width, format) {
-          const name = path.basename(srcPath, path.extname(srcPath));
-          return `${name}-${width}w.${format}`;
-        },
-      });
-      return metadata.webp.map((i) => i.srcset).join(", ");
-    } catch {
-      return "";
-    }
+  // srcset string for <link rel="preload" imagesrcset="...">.
+  eleventyConfig.addAsyncFilter("srcsetFor", async (src) => {
+    const imgs = await variants(src);
+    return imgs ? imgs.map((i) => i.srcset).join(", ") : "";
+  });
+  // URL of the largest variant: target of the gallery links.
+  eleventyConfig.addAsyncFilter("largestFor", async (src) => {
+    const imgs = await variants(src);
+    return imgs ? imgs[imgs.length - 1].url : "/" + src;
   });
 
-  // Copy static assets through untouched, preserving their paths.
-  eleventyConfig.addPassthroughCopy("src/styles.css");
-  eleventyConfig.addPassthroughCopy("src/script.js");
-  eleventyConfig.addPassthroughCopy("src/favicon.svg");
-  eleventyConfig.addPassthroughCopy("src/apple-touch-icon.png");
-  eleventyConfig.addPassthroughCopy("src/og.jpg");
-  eleventyConfig.addPassthroughCopy("src/images");
-  eleventyConfig.addPassthroughCopy("src/fonts");
-  // robots.txt and sitemap.xml are rendered from templates (src/robots.njk,
-  // src/sitemap.njk) so their URLs follow site.meta.site_url per deployment.
+  eleventyConfig.addFilter("galleryRows", galleryRows);
+  eleventyConfig.addFilter("studioInfo", studioInfo);
+  eleventyConfig.addFilter("istPlatzhalter", istPlatzhalter);
+  eleventyConfig.addFilter("jsonScript", jsonScript);
+  eleventyConfig.addGlobalData("year", () => new Date().getFullYear());
 
-  // Custom admin UI: copied verbatim, not processed as templates.
-  eleventyConfig.addPassthroughCopy("src/admin");
+  // Copy static assets through untouched, preserving their paths.
+  for (const asset of [
+    "src/styles.css", "src/script.js", "src/favicon.svg", "src/apple-touch-icon.png",
+    "src/og.jpg", "src/images", "src/fonts", "src/admin",
+  ]) eleventyConfig.addPassthroughCopy(asset);
+  // The admin UI is copied verbatim, not processed as templates.
   eleventyConfig.ignores.add("src/admin/**");
 
   return {
-    dir: {
-      input: "src",
-      output: "_site",
-      data: "_data",
-    },
+    dir: { input: "src", output: "_site", data: "_data" },
     htmlTemplateEngine: "njk",
     markdownTemplateEngine: "njk",
   };

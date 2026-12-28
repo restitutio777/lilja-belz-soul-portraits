@@ -1,5 +1,6 @@
 // GET  /api/content  -> { content, sha }   (current site.json from GitHub)
-// PUT  /api/content  { content, sha }       -> commits the new content
+// PUT  /api/content  { content, sha, force? } -> commits the new content;
+//                    409 if site.json changed since that sha was read
 // Both require a valid session.
 const { json, getSession, readContent, readPublicContent, writeContent, readBody } = require("./_lib");
 
@@ -26,17 +27,28 @@ module.exports = async (req, res) => {
         });
       }
       const body = await readBody(req);
-      if (!body || typeof body.content !== "object") {
+      if (!body || !body.content || typeof body.content !== "object" || Array.isArray(body.content)) {
         return json(res, 400, { error: "Ungültiger Inhalt." });
       }
-      // Re-read to get the latest sha (guards against a stale client sha).
+      // Someone else (or another tab) saved in the meantime: refuse instead of
+      // silently overwriting their work. `force` is the user's explicit choice.
       const current = await readContent();
+      if (body.sha && body.sha !== current.sha && !body.force) {
+        return json(res, 409, {
+          error: "Die Inhalte wurden inzwischen an anderer Stelle geändert.",
+          code: "konflikt",
+        });
+      }
       const result = await writeContent(
         body.content,
         current.sha,
         `Inhalte aktualisiert über Admin (${session.email})`
       );
-      return json(res, 200, { ok: true, commit: result.commit && result.commit.sha });
+      return json(res, 200, {
+        ok: true,
+        sha: result.content && result.content.sha,
+        commit: result.commit && result.commit.sha,
+      });
     }
 
     return json(res, 405, { error: "Method not allowed" });
