@@ -7,11 +7,9 @@ Postfach und Übersicht im Admin, `npm test`, lokaler Server `npm run dev:full`.
 
 Noch offen, in dieser Reihenfolge:
 
-1. Admin-Feinschliff (Bereichsauswahl am Desktop ausblenden, Listenbreite).
-2. Prüfen: Betrieb ohne Speicher (`OHNE_SPEICHER=1`), Speichern-Runde,
-   Phasen „geplant" und „offen", Formate, Grußlink, Logo.
-3. Doku: PRODUCT, DESIGN, BACKEND, RESELLER, README, CLAUDE, STUDIO (neu).
-4. Vercel-Vorschau prüfen, Abschlussbericht.
+1. Feinschliff nach den letzten Screenshots (Phasen, Formate, Admin mobil).
+2. Doku: PRODUCT, DESIGN, BACKEND, RESELLER, README, CLAUDE, STUDIO (neu).
+3. Vercel-Vorschau prüfen, Abschlussbericht.
 
 ---
 

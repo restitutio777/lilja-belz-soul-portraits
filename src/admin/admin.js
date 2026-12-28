@@ -103,9 +103,12 @@ const SCHEMA = [
     { key: "image", label: "Bild", type: "image", widthKey: "image_width", heightKey: "image_height" },
     { key: "image_alt", label: "Bildbeschreibung", type: "text" },
     { key: "interest_enabled", label: "Interessierte können ihren Ort eintragen", type: "checkbox", showIf: inPhase("vorstellung", "geplant") },
-    { key: "interest_title", label: "Überschrift der Liste", type: "text", showIf: inPhase("vorstellung", "geplant") },
-    { key: "interest_text", label: "Text der Liste", type: "textarea", showIf: inPhase("vorstellung", "geplant") },
-    { key: "interest_button", label: "Knopf der Liste", type: "text", showIf: inPhase("vorstellung", "geplant") },
+    { key: "interest_title", label: "Überschrift der Liste", type: "text", showIf: inPhase("vorstellung") },
+    { key: "interest_title_geplant", label: "Überschrift der Liste", type: "text", showIf: inPhase("geplant") },
+    { key: "interest_text", label: "Text der Liste", type: "textarea", showIf: inPhase("vorstellung") },
+    { key: "interest_text_geplant", label: "Text der Liste", type: "textarea", showIf: inPhase("geplant") },
+    { key: "interest_button", label: "Knopf der Liste", type: "text", showIf: inPhase("vorstellung") },
+    { key: "interest_button_geplant", label: "Knopf der Liste", type: "text", showIf: inPhase("geplant") },
   ]},
   { title: "Kontakt", key: "kontakt", group: "Seite", fields: [
     { key: "title", label: "Überschrift", type: "text" },
@@ -465,6 +468,13 @@ async function handleImage(fileInput, spec, obj, ui) {
 const go = (id) => { location.hash = id; };
 const linkTo = (id, label) => h("a", { href: `#${id}` }, label);
 
+// A phase that promises a place has to name it.
+function studioTodo(s) {
+  if (s.phase === "geplant") return [{ ok: !!s.city, title: "Stadt des Studios", todo: "Das Studio steht auf „Geplant“, aber die Stadt fehlt.", id: "studio" }];
+  if (s.phase === "offen") return [{ ok: !!(s.street && s.zip && s.city), title: "Adresse des Studios", todo: "Das Studio steht auf „Offen“. Ohne Straße, Postleitzahl und Stadt erscheint keine Adresse.", id: "studio" }];
+  return [];
+}
+
 // What still separates this copy of the site from a real launch.
 function checklist() {
   const c = state.content;
@@ -487,6 +497,7 @@ function checklist() {
     { ok: !gaps.length, title: "Impressum und Datenschutz", todo: `${gaps.length} Platzhalter in eckigen Klammern. Ohne vollständige Angaben darf die Website nicht beworben werden.`, id: "footer" },
     { ok: !!(c.brand && c.brand.font_licensed), title: "Schriftlizenz", todo: "Die Schrift der Überschriften ist in dieser Fassung nur privat frei.", id: "brand" },
     { ok: !!url && !/vercel\.app/.test(url), title: "Eigene Adresse", todo: "Die Website läuft noch unter einer Vercel-Adresse.", id: "meta" },
+    ...studioTodo(c.studio || {}),
     { ok: !!box.speicher, title: "Speicher für Anfragen", todo: "Ohne Speicher müssen Besucher ihre Anfrage selbst als E-Mail abschicken.", id: "anfragen" },
   ];
   const should = [
@@ -513,7 +524,7 @@ function tally(entries, key) {
     const label = key === "ort" ? raw.replace(/^\d{4,5}\s+(?=\S)/, "") : raw;
     if (!label) continue;
     const id = label.toLowerCase();
-    const rec = counts.get(id) || { label, n: 0 };
+    const rec = counts.get(id) || { label: label[0].toUpperCase() + label.slice(1), n: 0 };
     rec.n += 1;
     counts.set(id, rec);
   }

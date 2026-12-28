@@ -229,15 +229,16 @@ path: /
           {% endif %}
 
           {% if studio.waitlist %}
+          {%- set own = "_geplant" if studio.phase == "geplant" else "" %}
           <form class="interest" action="/api/anfrage" method="post" data-email="{{ site.brand.email }}">
-            <h3>{{ site.studio.interest_title or "Wo soll der Raum entstehen?" }}</h3>
-            <p>{{ site.studio.interest_text }}</p>
+            <h3>{{ site.studio["interest_title" + own] or "Bescheid bekommen, wenn es öffnet" }}</h3>
+            <p>{{ site.studio["interest_text" + own] }}</p>
             <input type="hidden" name="art" value="interesse" />
             <p class="hp" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off" /></label></p>
             <div class="interest-row">
               <label class="field"><span>Dein Ort</span><input name="ort" type="text" autocomplete="address-level2" maxlength="120" required /></label>
               <label class="field"><span>E-Mail</span><input name="email" type="email" autocomplete="email" maxlength="200" required /></label>
-              <button class="btn btn-primary" type="submit">{{ site.studio.interest_button or "Ort eintragen" }}</button>
+              <button class="btn btn-primary" type="submit">{{ site.studio["interest_button" + own] or "Eintragen" }}</button>
             </div>
             <p class="form-status" role="status"></p>
             <p class="fine">Nur für diese eine Nachricht, jederzeit widerrufbar. {% if site.footer.datenschutz_html %}<a href="/datenschutz">Datenschutz</a>{% endif %}</p>

@@ -93,7 +93,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .side nav a:hover { color: var(--ink); }
 .side nav a[aria-current] { background: var(--paper-2); color: var(--ink); font-weight: 600; }
 .nav-group { margin: 1.4rem 0 .3rem; font-size: .88rem; color: var(--soft); font-weight: 600; }
-.nav-select { display: none; }
+.side .nav-select { display: none; }
 .side-links { display: grid; justify-items: start; gap: .5rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: .95rem; }
 .panel { max-width: 54rem; padding: 2.25rem clamp(1.25rem, 4vw, 3.5rem) 8rem; }
 .panel:focus { outline: none; }
@@ -105,11 +105,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .savebar { position: fixed; inset: auto 0 0 15rem; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .85rem clamp(1.25rem, 4vw, 3.5rem); background: var(--paper); border-top: 1px solid var(--ink); }
 
 /* fields */
-.fields { display: grid; gap: 1.5rem; }
+.fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
 .field { display: grid; gap: .4rem; font-weight: 500; }
 .field input, .field textarea { font-weight: 400; }
 .check { display: flex; gap: .65rem; cursor: pointer; }
-.list { display: grid; gap: .6rem; }
+.list { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; min-width: 0; }
 .list > legend, .phases > legend { padding: 0; margin-bottom: .4rem; font-weight: 500; }
 .line { display: flex; gap: .5rem; align-items: flex-start; }
 .line textarea { min-height: 5.5rem; }
@@ -197,7 +197,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .side { position: static; height: auto; padding: 1.25rem 1.25rem 1rem; border-right: 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: .75rem 1rem; align-items: center; }
   .side nav { display: none; }
   .side-brand { margin: 0; }
-  .nav-select { display: grid; grid-column: 1 / -1; }
+  .side .nav-select { display: grid; grid-column: 1 / -1; }
   .side-links { grid-auto-flow: column; margin: 0; padding: 0; border: 0; gap: 1rem; font-size: .92rem; }
   .side-links { grid-row: 1; grid-column: 2; }
   .savebar { left: 0; }

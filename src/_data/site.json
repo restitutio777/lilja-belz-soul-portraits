@@ -183,7 +183,10 @@
     "interest_enabled": true,
     "interest_title": "Wo soll der Raum entstehen?",
     "interest_text": "Nenn mir deinen Ort. Ich schreibe dir, sobald es ein Studio in deiner Nähe gibt, sonst nichts.",
-    "interest_button": "Ort eintragen"
+    "interest_button": "Ort eintragen",
+    "interest_title_geplant": "Bescheid bekommen, wenn es öffnet",
+    "interest_text_geplant": "Ich schreibe dir, sobald der Raum offen ist, sonst nichts.",
+    "interest_button_geplant": "Eintragen"
   },
   "anfrage": {
     "title": "Vorgespräch anfragen",
