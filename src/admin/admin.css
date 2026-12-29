@@ -45,7 +45,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* demo: runs in the visitor's browser, nothing reaches the server */
 .demo-note { padding: .7rem 1.25rem; background: var(--ink); color: var(--paper); font-size: .95rem; }
 .demo-note a:hover { color: inherit; }
-.has-demo .side { height: auto; }
 
 /* login */
 .login { max-width: 24rem; margin: 0 auto; padding: 16vh 1.5rem 3rem; }

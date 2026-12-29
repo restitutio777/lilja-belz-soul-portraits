@@ -53,7 +53,7 @@ lockout with `429` + `Retry-After`), implemented in `api/_lib.js`.
 
 ## Environment variables (set in Vercel)
 
-[Vercel → Project → Settings → Environment Variables](https://vercel.com/bolteds-projects/soulportraits/settings/environment-variables)
+Vercel → the project → Settings → Environment Variables
 
 | Variable | Purpose |
 | --- | --- |

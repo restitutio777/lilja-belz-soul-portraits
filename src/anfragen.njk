@@ -64,7 +64,7 @@ bare: true
               {%- endfor %}
             </div>
           </fieldset>
-          <label class="field field-lead"><span>{{ a.ort_question or t.frageOrt }}</span><input name="ort" type="text" autocomplete="address-level2" placeholder="Ort oder Postleitzahl" maxlength="120" required /></label>
+          <div class="field field-lead"><label><span>{{ a.ort_question or t.frageOrt }}</span><input name="ort" type="text" autocomplete="address-level2" placeholder="Ort oder Postleitzahl" maxlength="120" required /></label></div>
           <div class="flow-nav"><button class="btn btn-primary" type="button" data-next>Weiter</button><button class="btn btn-text" type="button" data-prev>Zurück</button></div>
         </div>
 
@@ -73,10 +73,10 @@ bare: true
             <legend tabindex="-1">{{ t.frageKontakt }}</legend>
             <p class="flow-summary" hidden></p>
             <div class="fields">
-              <label class="field"><span>Name</span><input name="name" type="text" autocomplete="name" maxlength="120" required /></label>
-              <label class="field"><span>E-Mail</span><input name="email" type="email" autocomplete="email" maxlength="200" required /></label>
-              <label class="field"><span>Telefon, wenn ich anrufen darf <em>(optional)</em></span><input name="telefon" type="tel" autocomplete="tel" maxlength="60" /></label>
-              <label class="field field-wide"><span>Was ich vorab wissen sollte <em>(optional)</em></span><textarea name="nachricht" rows="4" maxlength="4000"></textarea></label>
+              <div class="field"><label><span>Name</span><input name="name" type="text" autocomplete="name" maxlength="120" required /></label></div>
+              <div class="field"><label><span>E-Mail</span><input name="email" type="email" autocomplete="email" maxlength="200" required /></label></div>
+              <div class="field"><label><span>Telefon, wenn ich anrufen darf <em>(optional)</em></span><input name="telefon" type="tel" autocomplete="tel" maxlength="60" /></label></div>
+              <div class="field field-wide"><label><span>Was ich vorab wissen sollte <em>(optional)</em></span><textarea name="nachricht" rows="4" maxlength="4000"></textarea></label></div>
             </div>
           </fieldset>
           <div class="flow-nav"><button class="btn btn-primary" type="submit">Anfrage senden</button><button class="btn btn-text" type="button" data-prev>Zurück</button></div>

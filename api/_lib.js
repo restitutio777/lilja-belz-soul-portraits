@@ -14,12 +14,13 @@ function secret() {
 
 // Repo and branch default to Vercel's injected Git system variables, so a
 // forked copy works with zero config. Override with CONTENT_REPO / CONTENT_BRANCH.
+// No built-in fallback: a copy must never write into another project.
 function repo() {
   if (process.env.CONTENT_REPO) return process.env.CONTENT_REPO;
   const owner = process.env.VERCEL_GIT_REPO_OWNER;
   const slug = process.env.VERCEL_GIT_REPO_SLUG;
   if (owner && slug) return `${owner}/${slug}`;
-  return "restitutio777/lilja-belz-soul-portraits";
+  return "";
 }
 function branch() {
   return process.env.CONTENT_BRANCH || process.env.VERCEL_GIT_COMMIT_REF || "main";

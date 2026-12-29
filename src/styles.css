@@ -222,10 +222,22 @@ h3 {
 .hero-body .btn { margin-top: 2rem; }
 .hero-body .fine { margin-top: 0.85rem; }
 
-/* Without a hero picture the headline stands alone and the portraits follow at once. */
-.hero-plain .hero-grid { grid-template-areas: "head body"; grid-template-rows: none; align-items: end; }
+/* Without a hero picture the headline runs as wide as the portraits that follow at once. */
+.hero-plain .hero-grid { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "head" "body"; row-gap: clamp(1.25rem, 2.4vw, 2rem); }
 .hero-plain .hero-body { padding-top: 0; }
-.hero-plain + .section { padding-top: clamp(2.5rem, 4.5vw, 4rem); }
+@media (min-width: 861px) {
+  .hero-plain .hero-head h1 { font-size: var(--hero-h1-plain, 5.4cqi); }
+  .hero-plain .hero-head h1 br { display: none; }
+  .hero-plain .hero-body {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--gutter); max-width: none;
+    grid-template-areas: "status note" "lead btn"; align-items: end;
+  }
+  .hero-plain .hero-status { grid-area: status; }
+  .hero-plain .hero-lead { grid-area: lead; max-width: 40rem; }
+  .hero-plain .hero-body .btn { grid-area: btn; margin-top: 0; }
+  .hero-plain .hero-body .fine { grid-area: note; margin-top: 0; }
+}
+.hero-plain + .section { padding-top: clamp(2rem, 3vw, 2.75rem); }
 
 /* ---------- Sections ---------- */
 .section { padding-block: var(--section); }
@@ -368,7 +380,8 @@ h3 {
 .studio-media img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 .interest { margin-top: clamp(2.25rem, 4vw, 3.5rem); padding-top: 1.5rem; border-top: 1px solid var(--ink); }
 .interest h3 + p { margin-top: 0.5rem; max-width: 52ch; color: var(--ink-soft); }
-.interest-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 1rem; align-items: end; margin-top: 1.5rem; }
+.interest-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 1rem; align-items: start; margin-top: 1.5rem; }
+.interest-row .btn { margin-top: calc(0.95rem * 1.6 + 0.4rem); }
 .interest .fine { margin-top: 0.9rem; }
 
 /* ---------- Closing ---------- */
@@ -395,7 +408,8 @@ h3 {
 .copy:hover { color: var(--ink); }
 
 /* ---------- Forms ---------- */
-.field { display: grid; gap: 0.4rem; font-size: 0.95rem; }
+.field { font-size: 0.95rem; }
+.field label { display: grid; gap: 0.4rem; }
 .field em { font-style: normal; color: var(--ink-faint); }
 .field input, .field textarea {
   width: 100%;
@@ -461,9 +475,9 @@ html:not(.js) .flow-nav [type="button"], html:not(.js) [data-demo] [type="submit
 .flow-nav { display: flex; align-items: center; gap: 0.5rem; margin-top: 2.5rem; }
 .flow-step > .fine { margin-top: 1rem; }
 .flow-summary { margin: -0.5rem 0 1.5rem; color: var(--ink-soft); }
-.field-lead > span { font-family: var(--font-serif); font-size: clamp(1.45rem, 1.25rem + 0.8vw, 1.95rem); line-height: 1.2; margin-bottom: 0.6rem; }
+.field-lead label > span { font-family: var(--font-serif); font-size: clamp(1.45rem, 1.25rem + 0.8vw, 1.95rem); line-height: 1.2; margin-bottom: 0.6rem; }
 .field-lead input { max-width: 26rem; }
-.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: end; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: start; }
 .fields .field:nth-child(n + 3) { grid-column: 1 / -1; }
 
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
@@ -525,14 +539,13 @@ html:not(.js) .flow-nav [type="button"], html:not(.js) [data-demo] [type="submit
   .nav-toggle { display: block; }
   .header-actions { margin-left: auto; }
   .interest-row { grid-template-columns: 1fr 1fr; }
-  .interest-row .btn { grid-column: 1 / -1; justify-self: start; }
+  .interest-row .btn { grid-column: 1 / -1; justify-self: start; margin-top: 0; }
 }
 
 @media (max-width: 859px) {
   .header-inner { height: 4.25rem; }
   .hero-grid { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "head" "media" "body"; row-gap: 1.5rem; }
   .hero-media img { min-height: 0; max-height: 58svh; object-position: center 22%; }
-  .hero-plain .hero-grid { grid-template-areas: "head" "body"; }
   .hero-body { padding-top: 0; max-width: none; }
   .hero-body .btn { margin-top: 1.5rem; }
   .section-head, .split, .intro-grid, .about, .studio, .closing, .inquiry { grid-template-columns: 1fr; }

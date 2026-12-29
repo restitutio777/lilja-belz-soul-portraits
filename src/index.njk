@@ -229,8 +229,8 @@ path: /
             <input type="hidden" name="art" value="interesse" />
             <p class="hp" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off" /></label></p>
             <div class="interest-row">
-              <label class="field"><span>Ort</span><input name="ort" type="text" autocomplete="address-level2" maxlength="120" required /></label>
-              <label class="field"><span>E-Mail</span><input name="email" type="email" autocomplete="email" maxlength="200" required /></label>
+              <div class="field"><label><span>Ort</span><input name="ort" type="text" autocomplete="address-level2" maxlength="120" required /></label></div>
+              <div class="field"><label><span>E-Mail</span><input name="email" type="email" autocomplete="email" maxlength="200" required /></label></div>
               <button class="btn btn-primary" type="submit">{{ site.studio["interest_button" + own] or "Eintragen" }}</button>
             </div>
             <p class="form-status" role="status"></p>

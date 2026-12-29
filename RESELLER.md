@@ -79,6 +79,20 @@ admin, *Übersicht*, is their onboarding: it lists what is still missing before
 the launch (own pictures, legal pages, domain, store) and links to the
 right place. Hand over when *Vor dem Start* reads *Startklar*.
 
+## Bring an existing copy up to date
+
+Copies do not update themselves. From a checkout of this repo:
+
+```bash
+node tools/motor.js ../kunde              # what differs from the template
+node tools/motor.js ../kunde --kopieren   # take over the engine
+```
+
+It never touches the content, the brand files, pictures or docs of the copy. Do it on a
+branch of the copy, run `npm ci && npm test && npm run build` there, look at the preview,
+then merge. When a release adds keys to `site.json`, add them by hand (`git diff` of this
+repo's `src/_data/site.json` shows which).
+
 ## What changes per client (summary)
 
 | Concern | Where |

@@ -103,6 +103,8 @@ const SCHEMA = [
     { key: "map_url", label: "Kartenlink (optional)", type: "text", showIf: inPhase("offen"), help: "Leer: Der Link wird aus der Adresse gebildet." },
     { key: "title", label: "Überschrift", type: "text" },
     { key: "paragraphs", label: "Absätze", type: "listText" },
+    { key: "status_vorstellung", label: "Kurzzeile im Startbereich", type: "text", showIf: inPhase("vorstellung") },
+    { key: "status_offen", label: "Kurzzeile im Startbereich (optional)", type: "text", showIf: inPhase("offen"), help: "Leer: „Studio in“ und die Stadt." },
     { key: "note_vorstellung", label: "Stand der Dinge", type: "textarea", showIf: inPhase("vorstellung") },
     { key: "note_geplant", label: "Stand der Dinge", type: "textarea", showIf: inPhase("geplant") },
     { key: "note_offen", label: "Zusatz (optional)", type: "textarea", showIf: inPhase("offen") },

@@ -139,8 +139,16 @@
     p.textContent = message;
     control.setAttribute("aria-invalid", "true");
     control.setAttribute("aria-describedby", p.id);
-    (control.type === "radio" ? control.closest(".choices") : control.closest(".field")).insertAdjacentElement("afterend", p);
+    if (control.type === "radio") control.closest(".choices").insertAdjacentElement("afterend", p);
+    else control.closest(".field").appendChild(p);
   }
+  // A corrected field loses its message while typing, not on leaving it:
+  // otherwise the button jumps away under the pointer and the click is lost.
+  doc.addEventListener("input", function (e) {
+    var c = e.target;
+    if (!c.name || !c.checkValidity || !c.checkValidity()) return;
+    clearError(c.type === "radio" ? $('[name="' + c.name + '"]', c.form) : c);
+  });
   var MESSAGES = {
     anlass: "Bitte auswählen, was am ehesten passt.",
     raum: "Bitte auswählen, was am ehesten passt.",
@@ -288,7 +296,6 @@
       else if (e.target.closest("[data-prev]")) window.history.back();
       else if (e.target.closest("[data-goto]")) window.history.go(Number(e.target.closest("[data-goto]").getAttribute("data-goto")) - at);
     });
-    flow.addEventListener("change", function (e) { if (e.target.name && e.target.checkValidity()) clearError(e.target.type === "radio" ? $('[name="' + e.target.name + '"]', flow) : e.target); });
     flow.addEventListener("submit", function (e) {
       e.preventDefault();
       // Enter in a text field submits the form; treat it as "Weiter" until the end.

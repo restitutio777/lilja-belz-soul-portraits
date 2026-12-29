@@ -1,5 +1,5 @@
 {
-  "name": "soul-portraits",
+  "name": "portrait-site",
   "version": "1.0.0",
   "private": true,
   "description": "Editorial one-page portfolio for portrait photographers. Static site (Eleventy) rendered from a single content file.",

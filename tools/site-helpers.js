@@ -73,7 +73,7 @@ function studioInfo(studio) {
   if (phase === "geplant") {
     status = `${city ? `Studio in ${city}` : "Eigenes Studio"}, ${opening ? `ab ${opening}` : "in Vorbereitung"}`;
   } else if (phase === "offen") {
-    status = city ? `Studio in ${city}` : "Im eigenen Studio";
+    status = s.status_offen || (city ? `Studio in ${city}` : "Im eigenen Studio");
   }
 
   const hasAddress = phase === "offen" && Boolean(street && city);

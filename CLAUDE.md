@@ -22,8 +22,8 @@ UI) generic and configurable; only `src/_data/site.json`, `src/marke.css`,
 - Improvements committed here flow to **new** clients the moment they click
   "Use this template" (they get a snapshot of `main` at that time).
 - **Existing** client copies are independent repos. They do **not** auto-update.
-  A backend/engine fix has to be propagated to them manually (cherry-pick or a
-  shared-branch merge). So engine changes are most valuable *before* clients are
+  An engine fix is carried over with `node tools/motor.js ../kunde --kopieren`
+  (`RESELLER.md`), never by itself. So engine changes are most valuable *before* clients are
   created; afterwards, treat propagation as a deliberate step.
 
 ## Architecture
