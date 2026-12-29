@@ -1,0 +1,26 @@
+{
+  "vorladen": [
+    "/fonts/fraunces-normal-latin.woff2",
+    "/fonts/hanken-normal-latin.woff2"
+  ],
+  "vorschaubild": "/og.jpg",
+  "karte": {
+    "papier": "#fbfaf7",
+    "tinte": "#241f1b",
+    "leise": "#544c46",
+    "ueberschrift": {
+      "datei": "fraunces-normal-latin.woff2",
+      "achsen": {
+        "opsz": 100,
+        "wght": 330
+      },
+      "laufweite": -0.022
+    },
+    "text": {
+      "datei": "hanken-normal-latin.woff2",
+      "achsen": {
+        "wght": 400
+      }
+    }
+  }
+}

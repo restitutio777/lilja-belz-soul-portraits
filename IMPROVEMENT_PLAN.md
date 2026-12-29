@@ -1,5 +1,8 @@
 # IMPROVEMENT_PLAN.md — "Unique & amazing" roadmap
 
+> **Archiv.** Alle Phasen waren umgesetzt. Seit dem Umbau vom Dezember 2026 gelten
+> `DESIGN.md` und `STUDIO.md`; einzelne Effekte aus diesem Plan sind wieder entfernt.
+
 A concrete, phased plan to elevate the Soul Portraits site from "polished template"
 to "unmistakably personal". Written so a fresh Claude (Opus/Sonnet) session can
 execute it phase by phase without further briefing.

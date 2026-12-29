@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 """
-Renders src/og.jpg — the link-preview card (1200x630).
+Renders src/og.jpg, the link-preview card (1200x630).
 
-Typographic, no photo: the claim in Acheria over paper, brand line in Hanken
-Grotesk. Every glyph is converted to an SVG path here, so rasterising needs no
-fonts installed on the machine and the result is byte-stable.
+Typographic, no photo: the hero headline over the page colour, name and
+discipline below. Words come from src/_data/site.json, fonts and colours from
+"karte" in src/_data/marke.json, so every copy of the site gets its own card.
+Every glyph becomes an SVG path here; rasterising needs no installed fonts.
 
 Setup:  pip install fonttools brotli   (plus sharp, already in node_modules)
 Run:    python3 tools/build-og-image.py
         -> writes tools/og.svg (gitignored intermediate) and src/og.jpg
 
-Change the wording in CONTENT below; sizes are in the 1200x630 coordinate
-space. Re-run after a font swap, otherwise the card keeps the old typeface.
+Re-run after changing the headline, the name or a font.
 """
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -28,31 +29,20 @@ ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / "src" / "fonts"
 
 W, H = 1200, 630
-PAPER = "#f9f5f0"
-INK = "#28211c"
-INK_SOFT = "#5a4f48"
-CLAY_DEEP = "#8f5037"
-LINE = "#d6d0c9"
-
-# Wording of the card. Keep the claim to two short lines — anything longer
-# stops being readable at the size link previews are actually shown.
-CONTENT = {
-    "eyebrow": "SOUL PORTRAITS",
-    "claim": ["Gesehen werden,", "wie du wirklich bist."],
-    "brand": "Lilia Belz",
-    "brand_sub": "FEINFÜHLIGE PORTRÄTFOTOGRAFIE",
-}
+DATA = ROOT / "src" / "_data"
+SITE = json.loads((DATA / "site.json").read_text(encoding="utf-8"))
+CARD = json.loads((DATA / "marke.json").read_text(encoding="utf-8"))["karte"]
 
 
 class Face:
     """A font ready to hand out glyph outlines in SVG user units."""
 
-    def __init__(self, path, weight=None):
+    def __init__(self, path, axes=None):
         self.font = TTFont(path)
-        if weight is not None and "fvar" in self.font:
+        if axes and "fvar" in self.font:
             # Pin the variable axis: a static instance keeps the outlines
             # honest instead of relying on the renderer to interpolate.
-            self.font = instantiateVariableFont(self.font, {"wght": weight})
+            self.font = instantiateVariableFont(self.font, axes)
         self.upem = self.font["head"].unitsPerEm
         self.cmap = self.font.getBestCmap()
         self.glyphset = self.font.getGlyphSet()
@@ -104,57 +94,38 @@ def group(paths, fill):
 
 
 def build_svg():
-    acheria = Face(FONTS / "acheria-regular.woff2")
-    # 600 for the tracked small caps: at 15px the 300..600 variable range
-    # needs the top end to stay legible against paper.
-    hanken = Face(FONTS / "hanken-normal-latin.woff2", weight=600)
-    hanken_regular = Face(FONTS / "hanken-normal-latin.woff2", weight=400)
+    head, text = CARD["ueberschrift"], CARD["text"]
+    display = Face(FONTS / head["datei"], axes=head.get("achsen"))
+    body = Face(FONTS / text["datei"], axes=text.get("achsen"))
+    tracking = head.get("laufweite", 0)
+    hero, brand = SITE["hero"], SITE["brand"]
+    claim = [hero["title_line1"], hero["title_line2"]]
+    sub = ", ".join(v for v in (brand.get("tagline"), brand.get("discipline")) if v)
 
-    margin = 96
+    margin = 88
     out = []
 
-    # Eyebrow, top left.
-    eyebrow_size = 15
-    paths, _ = hanken.text_paths(
-        CONTENT["eyebrow"], eyebrow_size, margin, margin + eyebrow_size, tracking=0.22
-    )
-    out.append(group(paths, CLAY_DEEP))
+    # The claim carries the card, as large as two lines allow: link previews
+    # are shown a few centimetres wide.
+    size = 112
+    longest = max(display.width(line, size, tracking) for line in claim)
+    size = min(size, size * (W - 2 * margin) / longest)
+    for i, line in enumerate(claim):
+        paths, _ = display.text_paths(line, size, margin, 188 + i * size * 1.12, tracking)
+        out.append(group(paths, CARD["tinte"]))
 
-    # Claim, two lines, optically centred in the card's upper two thirds.
-    claim_size = 74
-    line_height = 104
-    first_baseline = 276
-    for i, line in enumerate(CONTENT["claim"]):
-        paths, _ = acheria.text_paths(
-            line, claim_size, margin, first_baseline + i * line_height, tracking=0.005
-        )
-        out.append(group(paths, INK))
+    # Brand block on the bottom margin, set like the wordmark on the site.
+    paths, _ = display.text_paths(brand["name"], 42, margin, 502, tracking / 2)
+    out.append(group(paths, CARD["tinte"]))
+    paths, _ = body.text_paths(sub, 25, margin, 542)
+    out.append(group(paths, CARD["leise"]))
 
-    # Hairline above the brand block, the same 1px rule the site uses.
-    rule_y = 446
-    out.append(
-        f'<rect x="{margin}" y="{rule_y}" width="{W - 2 * margin}" height="1" fill="{LINE}"/>'
-    )
-
-    # Brand name in the display face, sub line in tracked Hanken.
-    brand_size = 32
-    paths, _ = acheria.text_paths(
-        CONTENT["brand"], brand_size, margin, rule_y + 66, tracking=0.045
-    )
-    out.append(group(paths, INK))
-
-    sub_size = 13
-    paths, _ = hanken.text_paths(
-        CONTENT["brand_sub"], sub_size, margin, rule_y + 100, tracking=0.22
-    )
-    out.append(group(paths, INK_SOFT))
-
-    body = "\n  ".join(out)
+    shapes = "\n  ".join(out)
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
         f'viewBox="0 0 {W} {H}">\n'
-        f'  <rect width="{W}" height="{H}" fill="{PAPER}"/>\n'
-        f"  {body}\n"
+        f'  <rect width="{W}" height="{H}" fill="' + CARD['papier'] + '"/>\n'
+        f"  {shapes}\n"
         f"</svg>\n"
     )
 

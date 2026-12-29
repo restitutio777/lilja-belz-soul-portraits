@@ -1,0 +1,91 @@
+---
+permalink: /anfragen.html
+path: /anfragen
+title: Vorgespräch anfragen
+bare: true
+---
+{% extends "base.njk" %}
+{% block content %}
+    {%- set a = site.anfrage %}
+    {%- set formate = site.formate.items or [] %}
+    <div class="shell inquiry">
+      <div class="inquiry-intro">
+        <h1>{{ a.title }}</h1>
+        <p>{{ a.text }}</p>
+      </div>
+
+      <form class="flow" action="/api/anfrage" method="post" data-email="{{ site.brand.email }}" data-subject="{{ site.brand.tagline }}, Anfrage"{% if site.meta.demo_note %} data-demo{% endif %}>
+        <input type="hidden" name="art" value="anfrage" />
+        <p class="hp" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off" /></label></p>
+
+        <ol class="progress" aria-label="Schritte">
+          <li><button type="button" data-goto="0"><span>1</span> Anlass</button></li>
+          <li><button type="button" data-goto="1"><span>2</span> Ort und Zeit</button></li>
+          <li><button type="button" data-goto="2"><span>3</span> Kontakt</button></li>
+        </ol>
+
+        <div class="flow-step" data-step>
+          <fieldset>
+            <legend tabindex="-1">{{ a.anlass_question }}</legend>
+            <div class="choices">
+              {%- for option in a.anlass_options %}
+              <label class="choice"><input type="radio" name="anlass" value="{{ option }}" required /><span>{{ option }}</span></label>
+              {%- endfor %}
+            </div>
+          </fieldset>
+          {%- if formate.length > 1 %}
+          <fieldset>
+            <legend>Welches Format?</legend>
+            <div class="choices">
+              {%- for f in formate %}
+              <label class="choice"><input type="radio" name="format" value="{{ f.name }}" /><span>{{ f.name }}<small>{{ f.duration }}{% if f.duration and f.price %}, {% endif %}{{ f.price }}</small></span></label>
+              {%- endfor %}
+              <label class="choice"><input type="radio" name="format" value="Noch offen" /><span>Das besprechen wir</span></label>
+            </div>
+          </fieldset>
+          {%- endif %}
+          <div class="flow-nav"><button class="btn btn-primary" type="button" data-next>Weiter</button></div>
+        </div>
+
+        <div class="flow-step" data-step>
+          <fieldset>
+            <legend tabindex="-1">{{ a.raum_question }}</legend>
+            <div class="choices">
+              {%- for option in a.raum_options %}
+              <label class="choice"><input type="radio" name="raum" value="{{ option }}" required /><span>{{ option }}</span></label>
+              {%- endfor %}
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>{{ a.zeit_question }}</legend>
+            <div class="choices">
+              {%- for option in a.zeit_options %}
+              <label class="choice"><input type="radio" name="zeitraum" value="{{ option }}" required /><span>{{ option }}</span></label>
+              {%- endfor %}
+            </div>
+          </fieldset>
+          <div class="field field-lead"><label><span>{{ a.ort_question or t.frageOrt }}</span><input name="ort" type="text" autocomplete="address-level2" placeholder="Ort oder Postleitzahl" maxlength="120" required /></label></div>
+          <div class="flow-nav"><button class="btn btn-primary" type="button" data-next>Weiter</button><button class="btn btn-text" type="button" data-prev>Zurück</button></div>
+        </div>
+
+        <div class="flow-step" data-step>
+          <fieldset>
+            <legend tabindex="-1">{{ t.frageKontakt }}</legend>
+            <p class="flow-summary" hidden></p>
+            <div class="fields">
+              <div class="field"><label><span>Name</span><input name="name" type="text" autocomplete="name" maxlength="120" required /></label></div>
+              <div class="field"><label><span>E-Mail</span><input name="email" type="email" autocomplete="email" maxlength="200" required /></label></div>
+              <div class="field"><label><span>Telefon, wenn ich anrufen darf <em>(optional)</em></span><input name="telefon" type="tel" autocomplete="tel" maxlength="60" /></label></div>
+              <div class="field field-wide"><label><span>Was ich vorab wissen sollte <em>(optional)</em></span><textarea name="nachricht" rows="4" maxlength="4000"></textarea></label></div>
+            </div>
+          </fieldset>
+          <div class="flow-nav"><button class="btn btn-primary" type="submit">Anfrage senden</button><button class="btn btn-text" type="button" data-prev>Zurück</button></div>
+          <p class="fine">{{ t.demoForm if site.meta.demo_note else t.angaben }}{% if site.footer.datenschutz_html %} <a href="/datenschutz">Datenschutz</a>{% endif %}</p>
+        </div>
+
+        <div class="form-status" role="status"></div>
+      </form>
+
+      <p class="direct" id="direkt">Lieber direkt schreiben? <a href="mailto:{{ site.brand.email }}">{{ site.brand.email }}</a> <button type="button" class="copy" data-copy="{{ site.brand.email }}" hidden>Adresse kopieren</button></p>
+    </div>
+{% endblock %}

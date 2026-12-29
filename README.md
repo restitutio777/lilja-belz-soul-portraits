@@ -1,64 +1,58 @@
 # Lilia Belz, Soul Portraits
 
-A one-page portfolio and landing page for portrait photographer Lilia Belz. Static site,
-no build step, deployed on Vercel.
+Website of portrait photographer Lilia Belz, and the template for further
+photographers (`RESELLER.md`). Live: https://soulportraits-six.vercel.app
 
-## What this is
-Soul Portraits are process focused portrait sessions: the encounter and the experience of
-being truly seen, not just the resulting photos. Lilia shares the link after meeting
-someone in person, so they can feel what a session is about and get in touch.
+It presents the offer, takes inquiries in three short steps, and shows in the
+admin where the demand comes from. The studio grows with it: from presenting the
+idea, to a planned room, to an open one (`STUDIO.md`).
 
-## Stack
-Static site built with [Eleventy](https://www.11ty.dev/) from a single content file.
-CSS and a small progressive-enhancement script, no front-end framework. Fonts: Acheria
-(headings), Fraunces and Hanken Grotesk, self-hosted (WOFF2 in `src/fonts/`), so no
-visitor data is sent to Google.
+## Run it
 
-Content lives in **one place**: `src/_data/site.json`. The Eleventy template renders it
-into static HTML. A custom editing backend (in progress) will write to this content; for
-now content is edited in the JSON file directly. Vercel rebuilds on push.
-
-## Local preview
 ```bash
 npm install
-npm run dev     # Eleventy on http://localhost:8080
+npm run dev                          # site only, http://localhost:8080
+npm run build && npm run dev:full    # site, admin and inquiries, simulated locally
+npm test                             # unit tests, under a second
 ```
-To just build: `npm run build` (output in `_site/`).
+
+`dev:full` signs in with test@example.com / test. Saving there changes
+`src/_data/site.json` in the working copy.
 
 ## Structure
+
 ```
 src/
-  index.njk         template (renders site.json into HTML)
-  _data/site.json   ← all content (German)
-  styles.css        design system and layout
-  script.js         scroll reveals, sticky header, mobile menu
-  images/           portfolio and about photos
-  favicon.svg, apple-touch-icon.png, og.jpg
-  robots.txt, sitemap.xml
-.eleventy.js        build config (src → _site)
-vercel.json         build command, caching and security headers
-PRODUCT.md, DESIGN.md  brand and design context
+  _data/site.json     all content (German)
+  _includes/base.njk  layout: head, header, menu, footer
+  index.njk           home page
+  anfragen.njk        inquiry in three steps, danke.njk thanks page
+  impressum.njk, datenschutz.njk, 404.njk
+  styles.css          design system (DESIGN.md)
+  script.js           menu, picture viewer, forms; the site works without it
+  admin/              editor, inbox and overview at /admin
+  images/, fonts/
+api/                  Vercel functions (BACKEND.md)
+tools/                site helpers, local server, link preview card
+tests/                node --test
+.eleventy.js          build config (src to _site)
+vercel.json           build command, caching, security headers
 ```
 
-## Before going fully live, replace the placeholders
-Edit these in `src/_data/site.json`.
-1. **Images.** Everything in `src/images/` is a licensed Unsplash placeholder. Swap in
-   Lilia's own work. Keep similar aspect ratios; for gallery images set width/height to the
-   new pixel ratios to prevent layout shift.
-   - Hero: `src/images/p07.jpg`. About: `src/images/lilja.jpg`. Social preview: `src/og.jpg` (1200x630).
-   - The gallery applies a subtle unifying filter (`grayscale .22 sepia .06`) so the mixed
-     placeholders feel cohesive. Once Lilia's own color-graded work is in, dial this down
-     in `src/styles.css` (`.gallery-item img` and `.about-media img`) so her palette shows.
-2. **Email.** `brand.email` (used by the contact button and Impressum).
-3. **Impressum and Datenschutz.** `footer.impressum_html`. German sites require a complete
-   Impressum; fill in name, address, and a real privacy notice.
-4. **Site URL.** `meta.site_url`; set it to the real domain. (`robots.txt` and `sitemap.xml`
-   still carry the deploy URL and can be updated when moving domains.)
-5. **Instagram or other links.** Optional; add to the contact and footer sections.
+Stack: [Eleventy](https://www.11ty.dev/), plain CSS and JavaScript, Vercel
+functions, Upstash Redis for inquiries. No front-end framework, no tracking, no
+request to third parties.
+
+## Before it goes public
+
+The admin lists it live under *Übersicht*, *Vor dem Start*:
+
+1. Own pictures instead of the stock photos.
+2. A portrait of the photographer with at least 800 px width.
+3. Impressum and Datenschutz: replace every `[placeholder]`, have it checked.
+4. An own domain, then `meta.site_url` in the admin.
+5. The store for inquiries (`BACKEND.md`, *Anfragen*).
 
 ## Deploy
-Connected to Vercel. Pushing to the default branch triggers a production deploy; Vercel
-runs `npm run build` and serves `_site/` (configured in `vercel.json`).
-```bash
-vercel --prod   # or use the Vercel dashboard / git integration
-```
+
+Pushing to `main` deploys to production. Every pull request gets a preview.

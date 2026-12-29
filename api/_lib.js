@@ -14,12 +14,13 @@ function secret() {
 
 // Repo and branch default to Vercel's injected Git system variables, so a
 // forked copy works with zero config. Override with CONTENT_REPO / CONTENT_BRANCH.
+// No built-in fallback: a copy must never write into another project.
 function repo() {
   if (process.env.CONTENT_REPO) return process.env.CONTENT_REPO;
   const owner = process.env.VERCEL_GIT_REPO_OWNER;
   const slug = process.env.VERCEL_GIT_REPO_SLUG;
   if (owner && slug) return `${owner}/${slug}`;
-  return "restitutio777/lilja-belz-soul-portraits";
+  return "";
 }
 function branch() {
   return process.env.CONTENT_BRANCH || process.env.VERCEL_GIT_COMMIT_REF || "main";
@@ -207,7 +208,7 @@ async function gh(path, options = {}) {
     headers: {
       Authorization: `Bearer ${token}`,
       Accept: "application/vnd.github+json",
-      "User-Agent": "soulportraits-editor",
+      "User-Agent": "portrait-site-editor",
       "X-GitHub-Api-Version": "2022-11-28",
       ...(options.headers || {}),
     },
@@ -218,7 +219,7 @@ async function gh(path, options = {}) {
 // Public read: no token needed (the repo is public). Used to load the editor.
 async function readPublicContent() {
   const url = `https://raw.githubusercontent.com/${repo()}/${branch()}/${CONTENT_PATH}`;
-  const res = await fetch(url, { headers: { "User-Agent": "soulportraits-editor" }, cache: "no-store" });
+  const res = await fetch(url, { headers: { "User-Agent": "portrait-site-editor" }, cache: "no-store" });
   if (!res.ok) throw new Error(`Public read failed: ${res.status}`);
   return res.json();
 }
@@ -266,6 +267,9 @@ async function readBody(req) {
   const chunks = [];
   for await (const chunk of req) chunks.push(chunk);
   const raw = Buffer.concat(chunks).toString("utf8");
+  if (String(req.headers["content-type"] || "").includes("application/x-www-form-urlencoded")) {
+    return Object.fromEntries(new URLSearchParams(raw));
+  }
   return raw ? JSON.parse(raw) : {};
 }
 
@@ -280,6 +284,8 @@ module.exports = {
   loginBlocked,
   loginFailed,
   loginSucceeded,
+  kvCreds,
+  kvPipe,
   readContent,
   readPublicContent,
   writeContent,

@@ -1,0 +1,29 @@
+{#- The portraits, either in rows that crop nothing or, with
+    portfolio.einheitlich, all in the same frame. -#}
+{%- set uniform = site.portfolio.einheitlich %}
+{%- set rows = site.portfolio.items | galleryRows(uniform) %}
+{%- if rows.length %}
+    {%- set beispiel = false %}
+    {%- for item in site.portfolio.items %}{% if item.image | istPlatzhalter %}{% set beispiel = true %}{% endif %}{% endfor %}
+    {%- set note = (site.portfolio.note_beispiel or t.beispiel) if beispiel else site.portfolio.note %}
+    <section class="section section-flush" id="portraits" aria-label="{{ site.portfolio.title }}">
+      <div class="shell">
+        {% if site.hero.image %}
+        <div class="section-head">
+          <h2>{{ site.portfolio.title }}</h2>
+          <p>{{ note }}</p>
+        </div>
+        {% endif %}
+        <div class="gallery{% if uniform %} gallery-uniform{% endif %}">
+          {%- for row in rows %}
+          {% if not uniform %}<div class="gallery-row" style="--sum:{{ row.sum }}">{% endif %}
+            {%- for item in row.items %}
+            <a class="gallery-item{% if item.wide %} is-wide{% endif %}" href="{{ item.image | largestFor }}" aria-label="Bild vergrößern: {{ item.alt }}" style="--r:{{ item.ratio }}{% if item.placeholder %};--lqip:url('{{ item.placeholder }}'){% endif %}">{% respImg item.image, item.alt, item.sizes, loop.index0 > 3 or not uniform %}</a>
+            {%- endfor %}
+          {% if not uniform %}</div>{% endif %}
+          {%- endfor %}
+        </div>
+        {% if not site.hero.image %}<p class="fine gallery-note">{{ note }}</p>{% endif %}
+      </div>
+    </section>
+{%- endif %}
