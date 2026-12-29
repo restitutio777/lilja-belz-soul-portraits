@@ -48,9 +48,12 @@ Resend, Speichern im Admin auf Vercel mit dem neuen Editor.
 
 Entscheidung des Betreibers: Die Seite ist eine Demo für Fotografinnen und heißt
 „Soul Portraits One". Name, Porträt und Adresse der früher gezeigten Fotografin sind
-aus Website und Doku entfernt; sie stehen nur noch in der Git-Historie und im Namen
-des Repos. Eine Zusammenarbeit ist später möglich, dann als eigene Kopie
+aus Website und Doku entfernt. Echt waren nur Name und E-Mail-Adresse, die Texte waren
+immer Beispiele. Eine Zusammenarbeit ist später möglich, dann als eigene Kopie
 (`RESELLER.md`).
+
+**Das Repo behält seinen Namen und ist das richtige.** Es ist intern, eine Umbenennung
+ist nicht geplant. Einzelheiten in `CLAUDE.md`.
 
 - Demo-Modus an: Hinweis oben, Probierverwaltung `/admin?demo`, Anfragen bleiben im
   Browser. **Upstash ist hier deshalb nicht nötig.**
@@ -63,8 +66,6 @@ des Repos. Eine Zusammenarbeit ist später möglich, dann als eigene Kopie
 1. **Upstash und Resend** erst beim ersten echten Kundenprojekt, dort dann vom
    Absenden bis zum Löschen prüfen.
 2. **Speichern in der echten Verwaltung** auf Vercel mit dem neuen Editor testen.
-3. **Repo umbenennen?** Der Name des Repos enthält noch den früheren Namen. GitHub
-   leitet alte Adressen weiter, danach die Verbindung in Vercel prüfen.
 
 ## Für die nächste Sitzung
 
