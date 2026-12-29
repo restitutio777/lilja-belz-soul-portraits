@@ -158,6 +158,7 @@ const SCHEMA = [
     { key: "og_title", label: "Titel der Vorschaukarte", type: "text" },
     { key: "og_description", label: "Text der Vorschaukarte", type: "textarea" },
     { key: "og_image_alt", label: "Beschreibung des Vorschaubilds", type: "text" },
+    { key: "demo_note", label: "Demo-Hinweis", type: "text", help: "Nur für Vorführseiten. Solange hier etwas steht, werden Anfragen nicht verschickt. Für eine echte Website leer lassen." },
   ]},
   { title: "Rechtliches", key: "footer", group: "Grundlagen", intro: "Alles in [eckigen Klammern] sind Platzhalter. Die Texte sind ein Gerüst und keine Rechtsberatung, lass sie prüfen.", fields: [
     { key: "impressum_html", label: "Impressum (HTML)", type: "textarea", tall: true },
@@ -501,6 +502,7 @@ function checklist() {
   const box = state.inbox || {};
   const priced = ((c.formate && c.formate.items) || []).some((f) => f.price);
   const must = [
+    ...(c.meta && c.meta.demo_note && !DEMO ? [{ ok: false, title: "Demo-Modus beenden", todo: "Die Website läuft als Demo, Anfragen kommen nicht an. Leere dafür den Demo-Hinweis.", id: "meta" }] : []),
     { ok: !stockCount, title: "Eigene Bilder", todo: `${stockCount} Stockfoto${stockCount === 1 ? "" : "s"} noch auf der Website.`, id: stock.length ? stock[0][0] : "portfolio" },
     { ok: !!(c.about && c.about.image) && Number(c.about.image_width) >= 800, title: "Porträt von dir", todo: "Unter Über mich fehlt ein Bild, oder es ist zu klein.", id: "about" },
     { ok: !gaps.length, title: "Impressum und Datenschutz", todo: `${gaps.length} Platzhalter in eckigen Klammern. Ohne vollständige Angaben darf die Website nicht beworben werden.`, id: "footer" },

@@ -94,3 +94,6 @@
   --line: oklch(0.83 0.01 70);
   background: var(--paper-2);
 }
+
+/* The name is long, on phones it stays on one line beside the button. */
+@media (max-width: 519px) { :root { --wordmark: clamp(1rem, 5vw, 1.5rem); } }

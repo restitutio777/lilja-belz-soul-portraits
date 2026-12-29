@@ -1,7 +1,8 @@
-# Lilia Belz, Soul Portraits
+# Soul Portraits One
 
-Website of portrait photographer Lilia Belz, and the template for further
-photographers (`RESELLER.md`). Live: https://soulportraits-six.vercel.app
+Demo website of an invented portrait photographer, and the template for real ones
+(`RESELLER.md`). Live: https://soulportraits-six.vercel.app, trial admin without
+login: https://soulportraits-six.vercel.app/admin?demo
 
 It presents the offer, takes inquiries in three short steps, and shows in the
 admin where the demand comes from. The studio grows with it: from presenting the
@@ -43,10 +44,12 @@ Stack: [Eleventy](https://www.11ty.dev/), plain CSS and JavaScript, Vercel
 functions, Upstash Redis for inquiries. No front-end framework, no tracking, no
 request to third parties.
 
-## Before it goes public
+## Before a client copy goes public
 
 The admin lists it live under *Übersicht*, *Vor dem Start*:
 
+0. Demo mode off: empty the *Demo-Hinweis* (`meta.demo_note`), otherwise inquiries are
+   not sent.
 1. Own pictures instead of the stock photos.
 2. A portrait of the photographer with at least 800 px width.
 3. Impressum and Datenschutz: replace every `[placeholder]`, have it checked.

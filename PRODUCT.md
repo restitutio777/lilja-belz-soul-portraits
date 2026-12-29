@@ -1,12 +1,15 @@
-# PRODUCT.md, Lilia Belz, Soul Portraits
+# PRODUCT.md, Soul Portraits One
 
 register: brand
 
 ## Product Purpose
-The website of Lilia Belz, a portrait photographer. Two jobs:
+Demo of a website for a portrait photographer, advertised by Site Web Intuitif. The
+photographer is invented, the site says so on every page. For whoever looks at it as a
+possible client: "this is how my own site could look and work". Within the demo the site
+has two jobs:
 
-1. **Invite.** Lilia sends the link after meeting someone, so they can feel what a "Soul
-   Portrait" session is about, then ask for a first conversation.
+1. **Invite.** The photographer sends the link after meeting someone, so they can feel what
+   a "Soul Portrait" session is about, then ask for a first conversation.
 2. **Find out whether a studio would carry itself.** There is no fixed room yet. Every
    inquiry says where people are, what brings them and where they want to be photographed.
    The way from here to a real studio is in `STUDIO.md`.
@@ -23,7 +26,7 @@ Sobald es echte Stimmen oder Mails gibt, daran prüfen und die Wörter von dort 
 | **Held** | Jemand, der ein Bild von sich möchte, in dem er sich wiedererkennt |
 | **Problem** | Außen: kein Foto, das stimmt. Innen: „Ich bin nicht fotogen", die Unsicherheit vor der Kamera. Grundsätzlich: Niemand sollte sich verstellen müssen, um gesehen zu werden |
 | **Gegenspieler** | Das Posieren |
-| **Wegbegleiter** | Lilia, ruhig und ohne Wertung. Belege fehlen noch: eigene Bilder, echte Stimmen |
+| **Wegbegleiter** | Die Fotografin, ruhig und ohne Wertung. Belege (eigene Bilder, echte Stimmen) bringt erst eine echte Kundin mit |
 | **Plan** | Vorgespräch, Begegnung, Bilder |
 | **Aufruf** | „Vorgespräch anfragen", überall derselbe Wortlaut |
 | **Einsatz** | Ohne: weiter Bilder, auf denen man sich fremd ist. Danach: ein Blick, in dem man sich erkennt |
@@ -46,7 +49,7 @@ free and more themselves. Sessions are custom and personal: roughly one day a we
 room for two to four sittings, arranged individually.
 
 ## Users
-People Lilia meets in person and invites to look. Often not "photo people". They are
+People the photographer meets in person and invites to look. Often not "photo people". They are
 curious, a little vulnerable, looking for an honest image of themselves. They decide
 emotionally, on tone and trust, not on feature lists or price tables.
 
@@ -69,7 +72,8 @@ Quiet confidence over salesmanship. Invitation over pressure.
 - Nothing invented: no made-up cases, numbers, quotes or prices. Stock pictures are
   labelled as examples until they are replaced.
 
-## Placeholders to replace before launch
-- All portfolio and about images are licensed Unsplash placeholders. Swap for Lilia's work.
-- Email hallo@liljabelz.de is a placeholder.
-- Impressum and Datenschutz contain placeholder fields (legally required in Germany).
+## What is invented here
+- The name, the texts and the e-mail address (`.example` can never be registered). All
+  pictures are from Unsplash.
+- `src/_data/beispielanfragen.json` holds invented inquiries for the trial admin.
+- A real client replaces all of it, see `RESELLER.md`.
