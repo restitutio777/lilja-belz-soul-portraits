@@ -14,8 +14,8 @@ It plays **two roles at once**:
    domain, login). See `RESELLER.md`.
 
 Because of role 2, keep the **engine** (Eleventy build, `api/` backend, admin
-UI) generic and configurable; only `src/_data/site.json`, branding tokens, and
-a few assets are client-specific. Don't hardcode "Lilia Belz" into the engine.
+UI) generic and configurable; only `src/_data/site.json`, `src/marke.css`,
+`src/_data/marke.json` and a few assets are client-specific. Don't hardcode "Lilia Belz" into the engine.
 
 ### Template vs. clients — how changes propagate
 
@@ -31,12 +31,18 @@ a few assets are client-specific. Don't hardcode "Lilia Belz" into the engine.
 - **Static site**, built by **Eleventy** from a single content file
   `src/_data/site.json` into `_site/`. Layout: `src/_includes/base.njk`; pages:
   `src/index.njk` (home), `src/anfragen.njk` (inquiry in three steps), `danke`,
-  `impressum`, `datenschutz`, `404`. Pure helpers (gallery rows, studio phase):
-  `tools/site-helpers.js`. Design system: `src/styles.css` (`:root` OKLCH
-  tokens). Progressive-enhancement JS: `src/script.js`; everything, including
+  `impressum`, `datenschutz`, `404`, `llms.txt`. Pure helpers (gallery rows,
+  studio phase): `tools/site-helpers.js`. Fixed words of the layout, once for du
+  and once for Sie (`brand.ansprache`): `tools/texte.js`. Brand (fonts, colours,
+  measures): `src/marke.css` + `src/_data/marke.json`; layout: `src/styles.css`. Progressive-enhancement JS: `src/script.js`; everything, including
   the inquiry, must keep working without it.
 - **Studio phases**: `studio.phase` (`vorstellung` | `geplant` | `offen`) decides
   what hero, studio section, footer and JSON-LD show. See `STUDIO.md`.
+- **Demo mode**: while `meta.demo_note` is filled, the site shows it as a line on
+  top, claims no business in its JSON-LD, keeps test inquiries in the visitor's
+  browser and offers a trial admin at `/admin/?demo` (no login, never calls the
+  API). Sample inquiries: `src/_data/beispielanfragen.json` (optional). Used by the sister
+  repo `studio-demo` ("Korn & Licht"), which runs the same engine.
 - **Inquiries**: `/api/anfrage` (public) writes to Upstash/KV, `/api/postfach`
   (session) reads them for the admin inbox. **Never write inquiry data into the
   repository, it is public.** Without a store the form falls back to a
@@ -125,32 +131,36 @@ starts cleanly.
 
 ## Fonts
 
-Aktuell drei Schnitte, alle lokal als WOFF2 in `src/fonts/`, per `@font-face` in
-`src/styles.css` eingebunden. Im CSS wird nie der Fontname benutzt, sondern die
-Tokens in `:root`:
+Zwei Familien, lokal als WOFF2 in `src/fonts/`, per `@font-face` in
+`src/marke.css` eingebunden. Im übrigen CSS wird nie der Fontname benutzt,
+sondern die Tokens aus `marke.css`:
 
 | Token | Font | Einsatz |
 |---|---|---|
-| `--font-display` | Acheria (400, kein Italic) | nur h1/h2, die Ablauf-Ziffern und die Wortmarke |
+| `--font-display` | Fraunces (330, `opsz` 100) | nur h1/h2, die Ablauf-Ziffern und die Wortmarke |
 | `--font-serif` | Fraunces (variabel, 300–400) | h3, große Aussagen, Zitate, FAQ-Fragen, Mobile-Nav, Admin-Überschriften |
 | `--font-body` | Hanken Grotesk (300–600) | Leads, Fließtext, Fakten, Labels, Buttons |
 
-Fraunces und Hanken haben einen `unicode-range`-Split (latin / latin-ext);
-Acheria ist eine einzelne Datei (173 Glyphen, 26 KB) und braucht keinen.
+Beide haben einen `unicode-range`-Split (latin / latin-ext). Die Trennung
+display/serif bleibt Absicht, auch wenn beide gerade auf Fraunces zeigen: eine
+Kundin kann so eine Schmuckschrift nur für die großen Zeilen bekommen. Alles, was
+ein ganzer Satz ist, bleibt auf `--font-serif`.
 
-Die Trennung display/serif ist Absicht: Acheria hat kein Italic (sonst
-Faux-Oblique) und wird unter ~1,4 rem schlecht lesbar. Alles, was ein ganzer
-Satz ist, bleibt deshalb auf `--font-serif`. Beim Fontwechsel nur `@font-face`
-und die Tokens anfassen — nicht die Regeln darunter.
+**Marke tauschen heißt:** `src/marke.css` (Schriften, Farben, Maße),
+`src/_data/marke.json` (Preload, Farben und Schriften der Link-Vorschau) und
+`src/favicon.svg`. `styles.css` und der Admin lesen nur die Tokens und bleiben in
+allen Kopien gleich. Danach `python3 tools/build-og-image.py`, sonst bleibt die
+Vorschaukarte auf der alten Schrift stehen.
 
-Die Wortmarke bekommt kein Bold: ein synthetisches 700 füllt bei Acheria die
-Punzen und plättet den Strichkontrast. Präsenz kommt stattdessen aus etwas mehr
-Größe (1,6 rem) und offener Laufweite (0,04 em).
+**Lizenz ist hier kritischer als in anderen Projekten.** Dieses Repo ist ein
+GitHub-Template: jede Client-Kopie liefert die Font-Datei an ihre eigenen
+Besucher aus, also auf kommerziellen Kundenseiten. Fraunces und Hanken sind
+OFL (`src/fonts/OFL.txt`) und deshalb unproblematisch.
 
-Das Link-Preview-Bild `src/og.jpg` ist typografisch und wird aus denselben
-Fonts erzeugt (`tools/build-og-image.py`, setzt jede Glyphe als SVG-Pfad).
-Nach einem Fontwechsel neu bauen, sonst bleibt die Karte auf der alten
-Schrift stehen.
+Bis Dezember 2026 standen die Überschriften in **Acheria**. Die Datei war die
+Gratis-Demo („NO COMMERCIAL USE ALLOWED!"), deshalb ist sie vor der Bewerbung der
+Seite entfernt worden. Wer sie zurück will, braucht den Extended-Tier (500 $,
+Stand Juli 2026) und findet die Einzelheiten in `src/fonts/README.txt`.
 
 Weitere Schriften liegen zentral in `~/Desktop/Sanity-Websites/Organic-fonts/`
 (`webfonts/*.woff2`, `webfonts/fonts.css` als `@font-face`-Vorlage,

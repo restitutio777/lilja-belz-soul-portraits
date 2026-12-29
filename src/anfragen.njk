@@ -14,7 +14,7 @@ bare: true
         <p>{{ a.text }}</p>
       </div>
 
-      <form class="flow" action="/api/anfrage" method="post" data-email="{{ site.brand.email }}" data-subject="{{ site.brand.tagline }}, Anfrage">
+      <form class="flow" action="/api/anfrage" method="post" data-email="{{ site.brand.email }}" data-subject="{{ site.brand.tagline }}, Anfrage"{% if site.meta.demo_note %} data-demo{% endif %}>
         <input type="hidden" name="art" value="anfrage" />
         <p class="hp" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off" /></label></p>
 
@@ -64,23 +64,23 @@ bare: true
               {%- endfor %}
             </div>
           </fieldset>
-          <label class="field field-lead"><span>Woher kommst du?</span><input name="ort" type="text" autocomplete="address-level2" placeholder="Ort oder Postleitzahl" maxlength="120" required /></label>
+          <label class="field field-lead"><span>{{ a.ort_question or t.frageOrt }}</span><input name="ort" type="text" autocomplete="address-level2" placeholder="Ort oder Postleitzahl" maxlength="120" required /></label>
           <div class="flow-nav"><button class="btn btn-primary" type="button" data-next>Weiter</button><button class="btn btn-text" type="button" data-prev>Zurück</button></div>
         </div>
 
         <div class="flow-step" data-step>
           <fieldset>
-            <legend tabindex="-1">Wie erreiche ich dich?</legend>
+            <legend tabindex="-1">{{ t.frageKontakt }}</legend>
             <p class="flow-summary" hidden></p>
             <div class="fields">
-              <label class="field"><span>Dein Name</span><input name="name" type="text" autocomplete="name" maxlength="120" required /></label>
+              <label class="field"><span>Name</span><input name="name" type="text" autocomplete="name" maxlength="120" required /></label>
               <label class="field"><span>E-Mail</span><input name="email" type="email" autocomplete="email" maxlength="200" required /></label>
               <label class="field"><span>Telefon, wenn ich anrufen darf <em>(optional)</em></span><input name="telefon" type="tel" autocomplete="tel" maxlength="60" /></label>
               <label class="field field-wide"><span>Was ich vorab wissen sollte <em>(optional)</em></span><textarea name="nachricht" rows="4" maxlength="4000"></textarea></label>
             </div>
           </fieldset>
           <div class="flow-nav"><button class="btn btn-primary" type="submit">Anfrage senden</button><button class="btn btn-text" type="button" data-prev>Zurück</button></div>
-          <p class="fine">Deine Angaben nutze ich nur, um dir zu antworten.{% if site.footer.datenschutz_html %} <a href="/datenschutz">Datenschutz</a>{% endif %}</p>
+          <p class="fine">{{ t.demoForm if site.meta.demo_note else t.angaben }}{% if site.footer.datenschutz_html %} <a href="/datenschutz">Datenschutz</a>{% endif %}</p>
         </div>
 
         <div class="form-status" role="status"></div>

@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 """
-Renders src/og.jpg — the link-preview card (1200x630).
+Renders src/og.jpg, the link-preview card (1200x630).
 
-Typographic, no photo: the claim in Acheria over paper, brand line in Hanken
-Grotesk. Every glyph is converted to an SVG path here, so rasterising needs no
-fonts installed on the machine and the result is byte-stable.
+Typographic, no photo: the hero headline over the page colour, name and
+discipline below. Words come from src/_data/site.json, fonts and colours from
+"karte" in src/_data/marke.json, so every copy of the site gets its own card.
+Every glyph becomes an SVG path here; rasterising needs no installed fonts.
 
 Setup:  pip install fonttools brotli   (plus sharp, already in node_modules)
 Run:    python3 tools/build-og-image.py
         -> writes tools/og.svg (gitignored intermediate) and src/og.jpg
 
-Change the wording in CONTENT below; sizes are in the 1200x630 coordinate
-space. Re-run after a font swap, otherwise the card keeps the old typeface.
+Re-run after changing the headline, the name or a font.
 """
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -28,28 +29,20 @@ ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / "src" / "fonts"
 
 W, H = 1200, 630
-PAPER = "#fbfaf7"
-INK = "#241f1b"
-INK_SOFT = "#544c46"
-
-# Wording of the card. Keep the claim to two short lines — anything longer
-# stops being readable at the size link previews are actually shown.
-CONTENT = {
-    "claim": ["Gesehen werden,", "wie du wirklich bist."],
-    "brand": "Lilia Belz",
-    "brand_sub": "Soul Portraits, Porträtfotografie",
-}
+DATA = ROOT / "src" / "_data"
+SITE = json.loads((DATA / "site.json").read_text(encoding="utf-8"))
+CARD = json.loads((DATA / "marke.json").read_text(encoding="utf-8"))["karte"]
 
 
 class Face:
     """A font ready to hand out glyph outlines in SVG user units."""
 
-    def __init__(self, path, weight=None):
+    def __init__(self, path, axes=None):
         self.font = TTFont(path)
-        if weight is not None and "fvar" in self.font:
+        if axes and "fvar" in self.font:
             # Pin the variable axis: a static instance keeps the outlines
             # honest instead of relying on the renderer to interpolate.
-            self.font = instantiateVariableFont(self.font, {"wght": weight})
+            self.font = instantiateVariableFont(self.font, axes)
         self.upem = self.font["head"].unitsPerEm
         self.cmap = self.font.getBestCmap()
         self.glyphset = self.font.getGlyphSet()
@@ -101,33 +94,38 @@ def group(paths, fill):
 
 
 def build_svg():
-    acheria = Face(FONTS / "acheria-regular.woff2")
-    hanken = Face(FONTS / "hanken-normal-latin.woff2", weight=400)
+    head, text = CARD["ueberschrift"], CARD["text"]
+    display = Face(FONTS / head["datei"], axes=head.get("achsen"))
+    body = Face(FONTS / text["datei"], axes=text.get("achsen"))
+    tracking = head.get("laufweite", 0)
+    hero, brand = SITE["hero"], SITE["brand"]
+    claim = [hero["title_line1"], hero["title_line2"]]
+    sub = ", ".join(v for v in (brand.get("tagline"), brand.get("discipline")) if v)
 
     margin = 88
     out = []
 
     # The claim carries the card, as large as two lines allow: link previews
     # are shown a few centimetres wide.
-    claim_size = 100
-    longest = max(acheria.width(line, claim_size) for line in CONTENT["claim"])
-    claim_size = min(claim_size, claim_size * (W - 2 * margin) / longest)
-    for i, line in enumerate(CONTENT["claim"]):
-        paths, _ = acheria.text_paths(line, claim_size, margin, 184 + i * claim_size * 1.2)
-        out.append(group(paths, INK))
+    size = 112
+    longest = max(display.width(line, size, tracking) for line in claim)
+    size = min(size, size * (W - 2 * margin) / longest)
+    for i, line in enumerate(claim):
+        paths, _ = display.text_paths(line, size, margin, 188 + i * size * 1.12, tracking)
+        out.append(group(paths, CARD["tinte"]))
 
     # Brand block on the bottom margin, set like the wordmark on the site.
-    paths, _ = acheria.text_paths(CONTENT["brand"], 44, margin, 502, tracking=0.04)
-    out.append(group(paths, INK))
-    paths, _ = hanken.text_paths(CONTENT["brand_sub"], 25, margin, 542)
-    out.append(group(paths, INK_SOFT))
+    paths, _ = display.text_paths(brand["name"], 42, margin, 502, tracking / 2)
+    out.append(group(paths, CARD["tinte"]))
+    paths, _ = body.text_paths(sub, 25, margin, 542)
+    out.append(group(paths, CARD["leise"]))
 
-    body = "\n  ".join(out)
+    shapes = "\n  ".join(out)
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
         f'viewBox="0 0 {W} {H}">\n'
-        f'  <rect width="{W}" height="{H}" fill="{PAPER}"/>\n'
-        f"  {body}\n"
+        f'  <rect width="{W}" height="{H}" fill="' + CARD['papier'] + '"/>\n'
+        f"  {shapes}\n"
         f"</svg>\n"
     )
 

@@ -2,6 +2,7 @@
 // All content lives in src/_data/site.json, edited via /admin.
 const Image = require("@11ty/eleventy-img");
 const path = require("path");
+const { texte } = require("./tools/texte");
 const { galleryRows, studioInfo, istPlatzhalter, jsonScript, escapeAttr } = require("./tools/site-helpers");
 
 // Responsive WebP variants for a local image path (e.g. "images/foo.webp").
@@ -52,12 +53,13 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("galleryRows", galleryRows);
   eleventyConfig.addFilter("studioInfo", studioInfo);
   eleventyConfig.addFilter("istPlatzhalter", istPlatzhalter);
+  eleventyConfig.addFilter("texte", texte);
   eleventyConfig.addFilter("jsonScript", jsonScript);
   eleventyConfig.addGlobalData("year", () => new Date().getFullYear());
 
   // Copy static assets through untouched, preserving their paths.
   for (const asset of [
-    "src/styles.css", "src/script.js", "src/favicon.svg", "src/apple-touch-icon.png",
+    "src/marke.css", "src/styles.css", "src/script.js", "src/favicon.svg", "src/apple-touch-icon.png",
     "src/og.jpg", "src/images", "src/fonts", "src/admin",
   ]) eleventyConfig.addPassthroughCopy(asset);
   // The admin UI is copied verbatim, not processed as templates.

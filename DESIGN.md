@@ -14,7 +14,7 @@ for a conversation.
    is there when you get there.
 4. **One action.** "Vorgespräch anfragen" (`hero.cta_label`), the same words everywhere.
 
-## Color (OKLCH, tokens in `src/styles.css` `:root`)
+## Color (OKLCH, tokens in `src/marke.css`)
 
 | Role | Token | Value |
 |---|---|---|
@@ -24,7 +24,7 @@ for a conversation.
 | Secondary text | --ink-soft | oklch(0.42 0.014 55) |
 | Fine print | --ink-faint | oklch(0.5 0.014 55) |
 | Hairline | --line | oklch(0.87 0.008 70) |
-| Accent | --clay | oklch(0.5 0.092 42) |
+| Accent (clay) | --accent | oklch(0.5 0.092 42) |
 | Footer | --night, --night-soft, --night-line | |
 
 The wall is light and nearly neutral so that skin tones are judged against white, not
@@ -32,9 +32,9 @@ against cream. Clay is rare: status line, focus ring, button hover.
 
 ## Typography
 
-- **Acheria** (`--font-display`): h1, h2, step numerals and the wordmark. Nothing else. No
-  italic, no bold, hard to read below about 1.6rem.
-- **Fraunces** (`--font-serif`): h3, statements, FAQ questions, quotes.
+- **Fraunces, fine cut** (`--font-display`, weight 330, optical size 100): h1, h2, step
+  numerals and the wordmark. Nothing else.
+- **Fraunces, text cut** (`--font-serif`): h3, statements, FAQ questions, quotes.
 - **Hanken Grotesk** (`--font-body`): everything else, 400 to 600.
 - Body 17 to 19px, line height 1.6, measure at most about 60ch.
 - No uppercase labels, no letter-spaced eyebrows. A heading says what the section is.
@@ -50,6 +50,11 @@ against cream. Clay is rare: status line, focus ring, button hover.
   landscape pictures take the full width and portraits sit in pairs.
 - Formats and facts are rows with hairlines, not cards.
 - Below 1020px the navigation folds into a full-screen `<dialog>`.
+
+- Options the owner can switch in the admin: all portraits in the same 4:5 frame
+  (`portfolio.einheitlich`), all photographs in black and white
+  (`portfolio.schwarzweiss`), no hero picture (the portraits then follow the headline).
+  Off by default here, on in the sister demo "Korn & Licht".
 
 ## Forms
 

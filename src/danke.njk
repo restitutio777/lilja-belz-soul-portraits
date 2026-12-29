@@ -8,9 +8,11 @@ bare: true
 {% extends "base.njk" %}
 {% block content %}
     <div class="shell message">
-      <h1>{{ site.anfrage.danke_title or "Deine Nachricht ist da." }}</h1>
+      <h1>{{ site.anfrage.danke_title or t.danke }}</h1>
       <p>{{ site.anfrage.danke_text }}</p>
       {% if site.kontakt.hint %}<p>{{ site.kontakt.hint }}</p>{% endif %}
+      {% if site.meta.demo_note %}<p>In der Verwaltung liegt sie jetzt im Postfach, wie auf einer echten Website.</p>
+      <a class="btn btn-primary" href="/admin/?demo#anfragen">Im Postfach ansehen</a>{% endif %}
       <a class="btn btn-ghost" href="/">Zur Startseite</a>
     </div>
 {% endblock %}

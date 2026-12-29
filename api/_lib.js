@@ -207,7 +207,7 @@ async function gh(path, options = {}) {
     headers: {
       Authorization: `Bearer ${token}`,
       Accept: "application/vnd.github+json",
-      "User-Agent": "soulportraits-editor",
+      "User-Agent": "portrait-site-editor",
       "X-GitHub-Api-Version": "2022-11-28",
       ...(options.headers || {}),
     },
@@ -218,7 +218,7 @@ async function gh(path, options = {}) {
 // Public read: no token needed (the repo is public). Used to load the editor.
 async function readPublicContent() {
   const url = `https://raw.githubusercontent.com/${repo()}/${branch()}/${CONTENT_PATH}`;
-  const res = await fetch(url, { headers: { "User-Agent": "soulportraits-editor" }, cache: "no-store" });
+  const res = await fetch(url, { headers: { "User-Agent": "portrait-site-editor" }, cache: "no-store" });
   if (!res.ok) throw new Error(`Public read failed: ${res.status}`);
   return res.json();
 }

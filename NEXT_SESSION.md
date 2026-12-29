@@ -15,6 +15,11 @@ Entwurfs-PR #36. Ältere Übergaben stehen in der Git-Historie dieser Datei.
   Antworten, Löschen, CSV) und Bereichen statt eines langen Formulars. Zwei
   Fenster überschreiben sich nicht mehr, Änderungen überleben eine abgelaufene
   Sitzung.
+- **Marke getrennt vom Motor:** `src/marke.css` und `src/_data/marke.json` sind je
+  Kopie verschieden, alles andere ist gleich. Schwesterprojekt `studio-demo`
+  („Korn & Licht") läuft mit demselben Motor, in Sie-Form und mit offenem Studio.
+- **Überschriften in Fraunces.** Acheria war nur privat frei und ist entfernt.
+- **Probierverwaltung** `/admin/?demo`, nur wenn `meta.demo_note` gefüllt ist.
 - **Technik:** CSP und Permissions-Policy, `npm test`, `npm run dev:full`.
 
 Von portraitonly.com übernommen: Ort und Stand gleich im Startbereich, Formate
@@ -39,14 +44,13 @@ Resend, Speichern im Admin auf Vercel mit dem neuen Editor.
 2. **Eigene Bilder.** Alle sechs sind Stockfotos und auf der Seite als Beispiele
    gekennzeichnet. Das Bild unter Über mich ist zudem sehr klein.
 3. **Impressum und Datenschutz** ausfüllen und prüfen lassen.
-4. **Schriftlizenz Acheria** kaufen oder auf Fraunces wechseln (`CLAUDE.md`, Fonts).
-5. **E-Mail-Adresse:** `hallo@liljabelz.de` gegen den Namen „Lilia" prüfen.
-6. **Neue Antwort bestätigen:** „Wer bekommt meine Bilder zu sehen?" verspricht,
+4. **E-Mail-Adresse:** `hallo@liljabelz.de` gegen den Namen „Lilia" prüfen.
+5. **Neue Antwort bestätigen:** „Wer bekommt meine Bilder zu sehen?" verspricht,
    dass Bilder nur mit Zustimmung gezeigt werden.
-7. **Preise und Stimmen**, beides nur echt. Die Bereiche erscheinen, sobald etwas
+6. **Preise und Stimmen**, beides nur echt. Die Bereiche erscheinen, sobald etwas
    eingetragen ist.
-8. **Schwelle fürs Studio** festlegen (`STUDIO.md`, Phase 1).
-9. **Eigene Domain**, danach `meta.site_url` im Admin.
+7. **Schwelle fürs Studio** festlegen (`STUDIO.md`, Phase 1).
+8. **Eigene Domain**, danach `meta.site_url` im Admin.
 
 ## Für die nächste Sitzung
 

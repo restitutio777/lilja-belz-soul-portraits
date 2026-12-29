@@ -8,7 +8,7 @@ bare: true
 {% block content %}
     <div class="shell message">
       <h1>{{ site.notfound.title or "Diese Seite gibt es nicht." }}</h1>
-      <p>{{ site.notfound.text or "Aber dich gibt es." }}</p>
+      <p>{{ site.notfound.text or t.fehlt }}</p>
       <a class="btn btn-ghost" href="/">{{ site.notfound.link_label or "Zur Startseite" }}</a>
     </div>
 {% endblock %}

@@ -44,10 +44,10 @@ function parse(body) {
     if (v) entry[key] = v;
   }
   if (!entry.email || !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>".]{2,}$/.test(entry.email)) {
-    return { error: "Bitte gib eine gültige E-Mail-Adresse an.", field: "email" };
+    return { error: "Bitte eine gültige E-Mail-Adresse angeben.", field: "email" };
   }
-  if (entry.art === "anfrage" && !entry.name) return { error: "Bitte gib deinen Namen an.", field: "name" };
-  if (entry.art === "interesse" && !entry.ort) return { error: "Bitte nenne deinen Ort.", field: "ort" };
+  if (entry.art === "anfrage" && !entry.name) return { error: "Bitte den Namen angeben.", field: "name" };
+  if (entry.art === "interesse" && !entry.ort) return { error: "Bitte den Ort angeben.", field: "ort" };
   return { entry };
 }
 

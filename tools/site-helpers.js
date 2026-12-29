@@ -12,7 +12,7 @@ function istPlatzhalter(src) {
 // Split the gallery into rows of equal height without cropping a single
 // picture: each item gets the share of the row its aspect ratio asks for.
 // The order chosen in the admin is kept; only the line breaks are computed.
-function galleryRows(items) {
+function galleryRows(items, uniform) {
   const TARGET = 2.2; // sum of aspect ratios that gives a calm row height
   const list = (items || [])
     .filter((it) => it && it.image)
@@ -23,6 +23,8 @@ function galleryRows(items) {
     });
   const n = list.length;
   if (!n) return [];
+  // Same frame for everyone: one flat list, four across, two on phones.
+  if (uniform) return [{ sum: n, items: list.map((it) => ({ ...it, wide: false, sizes: "(min-width: 700px) 23vw, 46vw" })) }];
 
   // best[i]: cheapest way to lay out the first i pictures
   const best = [{ cost: 0, from: 0 }];
@@ -67,7 +69,7 @@ function studioInfo(studio) {
   const street = (s.street || "").trim();
   const zip = (s.zip || "").trim();
 
-  let status = "Begegnungen nach Absprache, drinnen und draußen";
+  let status = s.status_vorstellung || "Termine nach Absprache";
   if (phase === "geplant") {
     status = `${city ? `Studio in ${city}` : "Eigenes Studio"}, ${opening ? `ab ${opening}` : "in Vorbereitung"}`;
   } else if (phase === "offen") {

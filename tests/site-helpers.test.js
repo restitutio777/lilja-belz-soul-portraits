@@ -1,6 +1,10 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { galleryRows, studioInfo, istPlatzhalter, jsonScript, escapeAttr } = require("../tools/site-helpers");
+const { TEXTE, texte } = require("../tools/texte");
+const fs = require("node:fs");
+const path = require("node:path");
+const src = (file) => path.join(__dirname, "..", "src", file);
 
 const pic = (width, height) => ({ image: "images/x.webp", width, height });
 const L = pic(3, 2), P = pic(2, 3);
@@ -64,4 +68,32 @@ test("placeholders are recognised, own pictures are not", () => {
 test("content cannot break out of a script element or an attribute", () => {
   assert.doesNotMatch(jsonScript({ a: "</script><script>" }), /</);
   assert.equal(escapeAttr('a "b" <c>'), "a &quot;b&quot; &lt;c&gt;");
+});
+
+test("galleryRows uniform: one flat list in the same order", () => {
+  const [row, ...rest] = galleryRows([L, P, P, L, P], true);
+  assert.equal(rest.length, 0);
+  assert.deepEqual(row.items.map((i) => i.index), [0, 1, 2, 3, 4]);
+  assert.ok(row.items.every((i) => !i.wide));
+});
+
+test("fixed words exist for both forms of address, du is the default", () => {
+  assert.deepEqual(Object.keys(TEXTE.sie), Object.keys(TEXTE.du));
+  assert.equal(texte(undefined), TEXTE.du);
+  assert.equal(texte("sie"), TEXTE.sie);
+  Object.values(TEXTE.sie).forEach((t) => assert.doesNotMatch(t, /\b(du|dich|dir|dein\w*)\b/i));
+});
+
+test("brand files: every font named in marke.json and marke.css exists", () => {
+  const marke = JSON.parse(fs.readFileSync(src("_data/marke.json"), "utf8"));
+  const css = fs.readFileSync(src("marke.css"), "utf8");
+  const files = [...marke.vorladen, marke.vorschaubild, "/fonts/" + marke.karte.ueberschrift.datei, "/fonts/" + marke.karte.text.datei,
+    ...[...css.matchAll(/url\(['"]?(\/?fonts\/[^'")]+)/g)].map((m) => "/" + m[1].replace(/^\//, ""))];
+  assert.ok(files.length > 5);
+  files.forEach((f) => assert.ok(fs.existsSync(src(f.slice(1))), f));
+});
+
+test("every picture named in site.json exists", () => {
+  const found = JSON.stringify(JSON.parse(fs.readFileSync(src("_data/site.json"), "utf8"))).match(/images\/[^"]+/g) || [];
+  found.forEach((f) => assert.ok(fs.existsSync(src(f)), f));
 });

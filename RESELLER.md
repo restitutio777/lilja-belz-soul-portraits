@@ -40,17 +40,21 @@ to the visitor's mail program and the admin cannot count demand. Mail
 notifications are optional (`RESEND_API_KEY`). Details: `BACKEND.md`, *Anfragen*.
 
 ### 4. Brand the front end
-- **Colours & fonts:** `src/styles.css` `:root` tokens: `--paper*` (background),
-  `--ink*` (text), `--clay` (accent), `--night*` (footer), `--font-display`,
-  `--font-serif`, `--font-body`. (Colours are OKLCH.) The admin has its own small
-  set at the top of `src/admin/admin.css`; `meta.theme_color` follows `--paper`.
-- **Font licence:** Acheria is a demo for personal use only. Buy the licence or
-  switch to Fraunces before a client goes live (`CLAUDE.md`, *Fonts*).
-- **Fonts (loading):** fonts are **self-hosted** (WOFF2 in `src/fonts/`,
-  `@font-face` at the top of `src/styles.css`, mirrored in `src/admin/admin.css`)
-  so no visitor data goes to Google. To swap typefaces, replace the WOFF2 files
-  and those `@font-face` blocks plus the `<link rel="preload">` in
-  `src/_includes/base.njk` (see `src/fonts/README.txt` for how to fetch them).
+- **Colours, fonts, measures:** `src/marke.css` is the only stylesheet that differs
+  between clients: `--paper*` (background), `--ink*` (text), `--accent`, `--night*`
+  (footer), `--font-display`, `--font-serif`, `--font-body` and the `@font-face`
+  blocks. Website and admin both read it. (Colours are OKLCH.) `meta.theme_color`
+  follows `--paper`.
+- **Preload and link preview:** `src/_data/marke.json` names the fonts to preload and
+  the fonts and colours of the preview card. Run `python3 tools/build-og-image.py`
+  afterwards.
+- **Font licence:** fonts are self-hosted, so no visitor data goes to Google, and every
+  client site serves the files. Only use fonts whose licence covers that
+  (`src/fonts/README.txt`).
+- **Address:** `brand.ansprache` is `du` or `sie` and switches the fixed words of the
+  form and the error pages (`tools/texte.js`).
+- **Demo copy:** fill `meta.demo_note` to run a copy as a labelled demo with a trial
+  admin at `/admin/?demo`. Leave it empty for a real client.
 - **Name, logo, copy, images, email, phone:** all in `/admin` (or
   `src/_data/site.json`). Without a logo file the name is set in type.
 - **Studio:** choose the phase (`STUDIO.md`). A photographer with a room starts
@@ -58,9 +62,9 @@ notifications are optional (`RESEND_API_KEY`). Details: `BACKEND.md`, *Anfragen*
 - **Testimonials and prices:** only real ones. Both sections stay invisible until
   something is entered.
 - **Favicon:** replace `src/favicon.svg`, `src/apple-touch-icon.png`.
-- **Social image:** `src/og.jpg` is generated, not photographed — edit the
-  `CONTENT` block in `tools/build-og-image.py` (claim, name, sub line) and run
-  `python3 tools/build-og-image.py`. It sets every glyph as an SVG outline from
+- **Social image:** `src/og.jpg` is generated, not photographed. The words come
+  from the hero headline and the brand fields in `site.json`; run
+  `python3 tools/build-og-image.py` after changing them. It sets every glyph as an SVG outline from
   the fonts in `src/fonts/`, so the card always matches the client's typeface
   without a design tool. Also update `meta.og_image_alt` in the admin.
 
@@ -72,7 +76,7 @@ admin; robots.txt, sitemap.xml and the preview card follow it.
 Give the photographer their `/admin` URL plus the `ADMIN_EMAIL` and password.
 They edit; every save commits and redeploys automatically. The first page in the
 admin, *Übersicht*, is their onboarding: it lists what is still missing before
-the launch (own pictures, legal pages, licence, domain, store) and links to the
+the launch (own pictures, legal pages, domain, store) and links to the
 right place. Hand over when *Vor dem Start* reads *Startklar*.
 
 ## What changes per client (summary)
@@ -80,7 +84,7 @@ right place. Hand over when *Vor dem Start* reads *Startklar*.
 | Concern | Where |
 | --- | --- |
 | Content (text, images) | `/admin` → `src/_data/site.json` |
-| Colours & fonts | `src/styles.css` `:root`, preload in `src/_includes/base.njk` |
+| Colours & fonts | `src/marke.css`, `src/_data/marke.json` |
 | Studio phase, address, hours | `/admin` (Studio) |
 | Inquiries | Upstash store of the client's own Vercel project |
 | Brand name / email | `/admin` (brand.*) |

@@ -142,12 +142,12 @@
     (control.type === "radio" ? control.closest(".choices") : control.closest(".field")).insertAdjacentElement("afterend", p);
   }
   var MESSAGES = {
-    anlass: "Bitte wähle aus, was am ehesten passt.",
-    raum: "Bitte wähle aus, was am ehesten passt.",
-    zeitraum: "Bitte wähle aus, was am ehesten passt.",
-    ort: "Bitte nenne deinen Ort oder deine Postleitzahl.",
-    name: "Bitte gib deinen Namen an.",
-    email: "Bitte gib eine gültige E-Mail-Adresse an, damit ich dir antworten kann."
+    anlass: "Bitte auswählen, was am ehesten passt.",
+    raum: "Bitte auswählen, was am ehesten passt.",
+    zeitraum: "Bitte auswählen, was am ehesten passt.",
+    ort: "Bitte Ort oder Postleitzahl angeben.",
+    name: "Bitte den Namen angeben.",
+    email: "Bitte eine gültige E-Mail-Adresse angeben, damit die Antwort ankommt."
   };
   function validate(root) {
     var first = null;
@@ -157,7 +157,7 @@
       seen[c.name] = true;
       clearError(c);
       if (c.checkValidity()) return;
-      setError(c, MESSAGES[c.name] || "Bitte prüfe diese Angabe.");
+      setError(c, MESSAGES[c.name] || "Bitte diese Angabe prüfen.");
       first = first || c;
     });
     if (first) first.focus();
@@ -168,7 +168,18 @@
     new FormData(form).forEach(function (v, k) { if (String(v).trim()) out[k] = String(v).trim(); });
     return out;
   }
-  function send(data) {
+  // On a demo site the inquiry never leaves the browser: the trial admin
+  // (/admin/?demo) reads it from here.
+  function keepForDemo(data) {
+    try {
+      var list = JSON.parse(window.localStorage.getItem("demo-anfragen") || "[]");
+      list.unshift(Object.assign({ art: "anfrage" }, data, { id: "demo" + Date.now(), ts: Date.now(), status: "neu" }));
+      window.localStorage.setItem("demo-anfragen", JSON.stringify(list.slice(0, 20)));
+    } catch (e) { /* private mode: the thank-you page still works */ }
+    return Promise.resolve({ ok: true, status: 200 });
+  }
+  function send(data, demo) {
+    if (demo) return keepForDemo(data);
     return fetch("/api/anfrage", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -190,7 +201,7 @@
     var href = "mailto:" + address + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
     status.textContent = "";
     var p = doc.createElement("p");
-    p.textContent = "Noch ein Schritt: Deine Nachricht liegt fertig in deinem Mailprogramm und muss dort nur abgeschickt werden. Falls sich nichts öffnet, kopiere den Text und schreib an " + address + ".";
+    p.textContent = "Noch ein Schritt: Die Nachricht liegt fertig im Mailprogramm und muss dort nur abgeschickt werden. Falls sich nichts öffnet, den Text kopieren und an diese Adresse schicken: " + address;
     var open = doc.createElement("a");
     open.className = "btn btn-primary";
     open.href = href;
@@ -209,13 +220,13 @@
     var data = values(form);
     button.disabled = true;
     status.textContent = "Wird gesendet …";
-    send(data).then(function (r) {
+    send(data, form.hasAttribute("data-demo")).then(function (r) {
       button.disabled = false;
       status.textContent = "";
       if (r.ok) return onDone(data);
       var control = r.field && form.elements[r.field];
       if (control) { setError(control, r.error); control.focus(); return; }
-      if (r.status === 429 || r.status === 400 || r.status === 413) { status.textContent = r.error || "Bitte prüfe deine Angaben."; return; }
+      if (r.status === 429 || r.status === 400 || r.status === 413) { status.textContent = r.error || "Bitte die Angaben prüfen."; return; }
       offerMail(form, status, data, subject);
     });
   }

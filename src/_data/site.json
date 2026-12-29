@@ -6,7 +6,8 @@
     "role": "Porträtfotografin",
     "email": "hallo@liljabelz.de",
     "phone": "",
-    "logo": ""
+    "logo": "",
+    "ansprache": "du"
   },
   "meta": {
     "title": "Lilia Belz | Soul Portraits",
@@ -16,7 +17,8 @@
     "og_title": "Lilia Belz | Soul Portraits",
     "og_description": "Eine Begegnung vor der Kamera, in der du dich noch einmal neu siehst. Feinfühlige Porträtfotografie von Lilia Belz.",
     "og_image_alt": "Schriftbild auf hellem Papier: „Gesehen werden, wie du wirklich bist.“ Lilia Belz, Soul Portraits",
-    "twitter_description": "Eine Begegnung vor der Kamera, in der du dich noch einmal neu siehst."
+    "twitter_description": "Eine Begegnung vor der Kamera, in der du dich noch einmal neu siehst.",
+    "demo_note": ""
   },
   "hero": {
     "title_line1": "Gesehen werden,",
@@ -40,6 +42,8 @@
   "portfolio": {
     "title": "Eine Auswahl",
     "note": "Bilder aus vergangenen Serien und Begegnungen. Dein eigenes Porträt entsteht ganz neu, gemeinsam.",
+    "einheitlich": false,
+    "schwarzweiss": false,
     "items": [
       {
         "image": "images/brooke-cagle-cyrlcwtduwe-unsplash-506791.webp",
@@ -162,6 +166,7 @@
   },
   "studio": {
     "phase": "vorstellung",
+    "status_vorstellung": "Begegnungen nach Absprache, drinnen und draußen",
     "title": "Ein Ort, an dem du ankommen darfst",
     "paragraphs": [
       "Bevor ein ehrliches Bild entstehen kann, braucht es einen Ort, der nichts von dir will: weiches Tageslicht, ein ruhiger, warmer Rahmen, in dem du den Mantel ablegen und durchatmen kannst, und niemand, der zusieht, außer uns beiden."

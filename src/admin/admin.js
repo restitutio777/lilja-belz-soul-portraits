@@ -10,6 +10,10 @@ const PHASES = [
   { value: "geplant", label: "Geplant", text: "Ort und Eröffnung stehen fest. Interessierte tragen sich ein." },
   { value: "offen", label: "Offen", text: "Adresse, Zeiten und Anfahrt erscheinen auf der Website." },
 ];
+// /admin/?demo on a demo site: everything works, but in this browser only.
+const DEMO = new URLSearchParams(location.search).has("demo");
+const api = DEMO ? demoApi : (...args) => fetch(...args);
+
 const inPhase = (...phases) => (o) => phases.includes(o.phase || "vorstellung");
 
 const SCHEMA = [
@@ -17,7 +21,7 @@ const SCHEMA = [
     { key: "title_line1", label: "Überschrift, Zeile 1", type: "text" },
     { key: "title_line2", label: "Überschrift, Zeile 2", type: "text" },
     { key: "lead", label: "Einleitung", type: "textarea", help: "Was bekommt der Mensch, der hier landet? Zwei Sätze genügen." },
-    { key: "image", label: "Bild", type: "image", widthKey: "image_width", heightKey: "image_height" },
+    { key: "image", label: "Bild (optional)", type: "image", widthKey: "image_width", heightKey: "image_height", removable: true, help: "Ohne Bild steht die Überschrift allein, und die Portraits folgen direkt darunter." },
     { key: "image_alt", label: "Bildbeschreibung", type: "text", help: "Ein Satz, was zu sehen ist. Wird Blinden vorgelesen und von Suchmaschinen gelesen." },
     { key: "cta_label", label: "Text der Anfrage-Knöpfe", type: "text", help: "Gilt überall auf der Website." },
     { key: "cta_note", label: "Zeile unter dem Knopf", type: "text" },
@@ -31,7 +35,9 @@ const SCHEMA = [
   { title: "Portraits", key: "portfolio", group: "Seite", fields: [
     { key: "title", label: "Überschrift", type: "text" },
     { key: "note", label: "Text daneben", type: "textarea", help: "Solange Stockfotos in der Auswahl sind, steht dort stattdessen „Beispielbilder“." },
-    { key: "items", label: "Bilder", type: "objectList", itemLabel: "alt", addLabel: "Bild hinzufügen", help: "Kein Bild wird beschnitten. Die Reihenfolge bestimmst du, die Zeilen ergeben sich daraus. Am schönsten wirkt ein Wechsel aus Hoch- und Querformat.", item: [
+    { key: "einheitlich", label: "Alle Bilder im gleichen Ausschnitt zeigen", type: "checkbox", help: "Hochformat 4:5, vier nebeneinander. Gut für Teams und Business-Porträts." },
+    { key: "schwarzweiss", label: "Alle Fotos der Website in Schwarz-Weiß zeigen", type: "checkbox", help: "Die Dateien bleiben farbig, du kannst jederzeit zurück." },
+    { key: "items", label: "Bilder", type: "objectList", itemLabel: "alt", addLabel: "Bild hinzufügen", help: "Ohne gleichen Ausschnitt wird kein Bild beschnitten. Die Reihenfolge bestimmst du, die Zeilen ergeben sich daraus. Am schönsten wirkt ein Wechsel aus Hoch- und Querformat.", item: [
       { key: "image", label: "Bild", type: "image", widthKey: "width", heightKey: "height", placeholderKey: "placeholder" },
       { key: "alt", label: "Bildbeschreibung", type: "text" },
     ]},
@@ -128,6 +134,7 @@ const SCHEMA = [
     { key: "raum_options", label: "Antworten zu Frage 2", type: "lines", addLabel: "Antwort hinzufügen" },
     { key: "zeit_question", label: "Frage 3", type: "text" },
     { key: "zeit_options", label: "Antworten zu Frage 3", type: "lines", addLabel: "Antwort hinzufügen" },
+    { key: "ort_question", label: "Frage nach dem Ort (optional)", type: "text" },
     { key: "danke_title", label: "Danke-Seite, Überschrift", type: "text" },
     { key: "danke_text", label: "Danke-Seite, Text", type: "textarea" },
   ]},
@@ -139,7 +146,7 @@ const SCHEMA = [
     { key: "role", label: "Berufsbezeichnung", type: "text" },
     { key: "email", label: "E-Mail", type: "text", help: "Steht auf der Website. Schick dir einmal selbst eine Nachricht, um zu prüfen, ob sie ankommt." },
     { key: "phone", label: "Telefon (optional)", type: "text" },
-    { key: "font_licensed", label: "Die Lizenz für die Überschriften-Schrift liegt vor", type: "checkbox", help: "Acheria ist in der mitgelieferten Fassung nur für private Zwecke frei." },
+    { key: "ansprache", label: "Deine Besucher mit Sie ansprechen", type: "checkbox", on: "sie", off: "du", help: "Gilt für die festen Texte in Formular und Fehlerseite. Deine eigenen Texte änderst du selbst." },
   ]},
   { title: "Suche und Teilen", key: "meta", group: "Grundlagen", fields: [
     { key: "title", label: "Seitentitel", type: "text" },
@@ -220,8 +227,8 @@ function renderField(spec, obj) {
       return h("label", { class: "field" }, spec.label, input, help(spec));
     }
     case "checkbox": {
-      const input = h("input", { type: "checkbox", checked: !!obj[spec.key] });
-      input.addEventListener("change", () => { obj[spec.key] = input.checked; touch(); renderPanel(); });
+      const input = h("input", { type: "checkbox", checked: spec.on ? obj[spec.key] === spec.on : !!obj[spec.key] });
+      input.addEventListener("change", () => { obj[spec.key] = spec.on ? (input.checked ? spec.on : spec.off) : input.checked; touch(); renderPanel(); });
       return h("label", { class: "check" }, input, h("span", null, spec.label, help(spec)));
     }
     case "phase":
@@ -303,7 +310,7 @@ function renderImage(spec, obj) {
       isPlaceholder(cur) && h("p", { class: "help" }, "Stockfoto, noch zu ersetzen."),
       h("div", { class: "tools" },
         h("button", { type: "button", class: "mini", onclick: () => file.click() }, cur ? "Bild ersetzen" : "Bild wählen"),
-        cur && !spec.widthKey && h("button", { type: "button", class: "mini danger", onclick: () => { obj[spec.key] = ""; touch(); renderPanel(); } }, "Entfernen")),
+        cur && (spec.removable || !spec.widthKey) && h("button", { type: "button", class: "mini danger", onclick: () => { obj[spec.key] = ""; touch(); renderPanel(); } }, "Entfernen")),
       ui.status, file)),
     help(spec));
 }
@@ -425,7 +432,7 @@ async function handleImage(fileInput, spec, obj, ui) {
     }
 
     ui.status.textContent = "Lädt hoch …";
-    const res = await fetch("/api/upload", {
+    const res = await api("/api/upload", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ filename: withExt(f.name, extForType(up.type)), dataBase64: up.dataURL }),
@@ -493,9 +500,8 @@ function checklist() {
   const priced = ((c.formate && c.formate.items) || []).some((f) => f.price);
   const must = [
     { ok: !stockCount, title: "Eigene Bilder", todo: `${stockCount} Stockfoto${stockCount === 1 ? "" : "s"} noch auf der Website.`, id: stock.length ? stock[0][0] : "portfolio" },
-    { ok: Number(c.about && c.about.image_width) >= 800, title: "Porträt von dir", todo: "Das Bild unter Über mich ist sehr klein und wird deshalb klein gezeigt.", id: "about" },
+    { ok: !!(c.about && c.about.image) && Number(c.about.image_width) >= 800, title: "Porträt von dir", todo: "Unter Über mich fehlt ein Bild, oder es ist zu klein.", id: "about" },
     { ok: !gaps.length, title: "Impressum und Datenschutz", todo: `${gaps.length} Platzhalter in eckigen Klammern. Ohne vollständige Angaben darf die Website nicht beworben werden.`, id: "footer" },
-    { ok: !!(c.brand && c.brand.font_licensed), title: "Schriftlizenz", todo: "Die Schrift der Überschriften ist in dieser Fassung nur privat frei.", id: "brand" },
     { ok: !!url && !/vercel\.app/.test(url), title: "Eigene Adresse", todo: "Die Website läuft noch unter einer Vercel-Adresse.", id: "meta" },
     ...studioTodo(c.studio || {}),
     { ok: !!box.speicher, title: "Speicher für Anfragen", todo: "Ohne Speicher müssen Besucher ihre Anfrage selbst als E-Mail abschicken.", id: "anfragen" },
@@ -613,7 +619,7 @@ const STATUS = { neu: "Neu", in_kontakt: "In Kontakt", erledigt: "Erledigt" };
 const ROWS = [["anlass", "Anlass"], ["format", "Format"], ["raum", "Raum"], ["zeitraum", "Zeitraum"], ["ort", "Ort"], ["telefon", "Telefon"], ["email", "E-Mail"], ["nachricht", "Nachricht"]];
 
 async function inboxCall(method, body) {
-  const res = await fetch("/api/postfach", { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const res = await api("/api/postfach", { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   if (res.status === 401) { showLogin(); return false; }
   if (!res.ok) { window.alert((await res.json().catch(() => ({}))).error || "Das hat nicht geklappt."); return false; }
   return true;
@@ -650,8 +656,9 @@ function renderInbox() {
 function renderEntry(e) {
   const interest = e.art === "interesse";
   const date = new Date(e.ts).toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" });
-  const greeting = `Hallo ${(e.name || "").split(" ")[0]},\n\n`;
-  const reply = `mailto:${e.email}?subject=${encodeURIComponent(interest ? "Das Studio" : "Dein Vorgespräch")}&body=${encodeURIComponent(interest ? "Hallo,\n\n" : greeting)}`;
+  const formal = (state.content.brand || {}).ansprache === "sie";
+  const greeting = formal ? `Guten Tag ${e.name || ""},\n\n` : `Hallo ${(e.name || "").split(" ")[0]},\n\n`;
+  const reply = `mailto:${e.email}?subject=${encodeURIComponent(interest ? "Das Studio" : formal ? "Ihre Anfrage" : "Dein Vorgespräch")}&body=${encodeURIComponent(interest ? (formal ? "Guten Tag,\n\n" : "Hallo,\n\n") : greeting)}`;
   const select = h("select", { "aria-label": "Stand" }, Object.entries(STATUS).map(([v, l]) => h("option", { value: v, selected: v === e.status }, l)));
   select.addEventListener("change", async () => {
     const before = e.status;
@@ -674,6 +681,45 @@ function renderEntry(e) {
         } }, "Löschen"))));
   box.addEventListener("toggle", () => { if (box.open) openItems.add(e); else openItems.delete(e); });
   return box;
+}
+
+// --- trial mode -------------------------------------------------------------
+// Stands in for the server. Content and sample inquiries come from the static
+// /admin/demo.json, which only exists on demo sites; changes stay in the
+// browser. The real API is never called, so this opens nothing.
+async function demoApi(path, options = {}) {
+  const reply = (status, body) => new Response(JSON.stringify(body), { status });
+  const read = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
+  const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* full or blocked: the tab still works */ } };
+  const method = options.method || "GET";
+  const body = options.body ? JSON.parse(options.body) : null;
+  const sample = async () => (demoApi.data ||= fetch("/admin/demo.json").then((r) => (r.ok ? r.json() : Promise.reject(new Error("no demo")))));
+
+  if (path === "/api/content") {
+    const demo = await sample();
+    if (method === "GET") { const mine = read("demo-inhalt"); return reply(200, { content: mine && mine.stand === demo.stand ? mine.content : demo.content, sha: "demo" }); }
+    write("demo-inhalt", { stand: demo.stand, content: body.content });
+    return reply(200, { ok: true, sha: "demo" });
+  }
+  if (path === "/api/postfach") {
+    const demo = await sample();
+    const changes = read("demo-postfach") || {};
+    if (method === "GET") {
+      const all = [...(read("demo-anfragen") || []), ...demo.anfragen.map(({ vor, ...e }) => ({ ...e, ts: Date.now() - vor * DAY }))];
+      return reply(200, { speicher: true, mail: true, eintraege: all.filter((e) => changes[e.id] !== "geloescht").map((e) => ({ ...e, status: changes[e.id] || e.status })) });
+    }
+    write("demo-postfach", { ...changes, [body.id]: method === "DELETE" ? "geloescht" : body.status });
+    if (method === "DELETE") write("demo-anfragen", (read("demo-anfragen") || []).filter((e) => e.id !== body.id));
+    return reply(200, { ok: true });
+  }
+  if (path === "/api/upload") return reply(200, { ok: true, path: `images/${body.filename}` });
+  return reply(200, { ok: true });
+}
+
+function resetDemo() {
+  ["demo-inhalt", "demo-postfach", "demo-anfragen"].forEach((k) => localStorage.removeItem(k));
+  state.dirty = false;
+  location.reload();
 }
 
 // --- shell -----------------------------------------------------------------
@@ -705,6 +751,7 @@ function showLogin() {
 
 function showApp() {
   $("boot").hidden = true; $("login").hidden = true; $("app").hidden = false;
+  $("demo-note").hidden = !DEMO;
   const name = (state.content.brand && state.content.brand.name) || "Website";
   $("brand-name").textContent = name;
   document.title = `Verwaltung, ${name}`;
@@ -715,14 +762,14 @@ function setStatus(msg, kind) { const s = $("status"); s.textContent = msg; s.cl
 
 async function loadInbox() {
   try {
-    const res = await fetch("/api/postfach", { headers: { Accept: "application/json" } });
+    const res = await api("/api/postfach", { headers: { Accept: "application/json" } });
     state.inbox = res.ok ? await res.json() : null;
   } catch { state.inbox = null; }
 }
 
 async function loadContent() {
   try {
-    const [res] = await Promise.all([fetch("/api/content", { headers: { Accept: "application/json" } }), loadInbox()]);
+    const [res] = await Promise.all([api("/api/content", { headers: { Accept: "application/json" } }), loadInbox()]);
     if (res.status === 401) return showLogin();
     if (!res.ok) throw new Error();
     // After an expired session the unsaved edits in memory win.
@@ -739,7 +786,7 @@ async function onLogin(e) {
   const err = $("login-error"); err.hidden = true;
   const form = e.target; const btn = form.querySelector("button"); btn.disabled = true;
   try {
-    const res = await fetch("/api/login", {
+    const res = await api("/api/login", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email: form.email.value, password: form.password.value }),
     });
@@ -755,7 +802,7 @@ async function onSave(force) {
   const btn = $("save"); btn.disabled = true; setStatus("Speichert …");
   const sent = JSON.stringify(state.content);
   try {
-    const res = await fetch("/api/content", {
+    const res = await api("/api/content", {
       method: "PUT", headers: { "Content-Type": "application/json" },
       body: `{"content":${sent},"sha":${JSON.stringify(state.sha)},"force":${force === true}}`,
     });
@@ -770,7 +817,7 @@ async function onSave(force) {
     if (data.sha) state.sha = data.sha;
     if (JSON.stringify(state.content) === sent) {
       state.dirty = false;
-      setStatus("Gespeichert. In ein bis zwei Minuten ist es online.", "ok");
+      setStatus(DEMO ? "Demo: in diesem Browser gespeichert. Auf einer echten Website wäre es in ein bis zwei Minuten online." : "Gespeichert. In ein bis zwei Minuten ist es online.", "ok");
     } else touch(); // edited while saving
   } catch { setStatus("Keine Verbindung. Deine Änderungen sind noch da.", "err"); }
   finally { btn.disabled = false; }
@@ -780,10 +827,11 @@ $("login-form").addEventListener("submit", onLogin);
 $("save").addEventListener("click", () => onSave());
 $("logout").addEventListener("click", async () => {
   if (state.dirty && !window.confirm("Es gibt nicht gespeicherte Änderungen. Trotzdem abmelden?")) return;
-  await fetch("/api/logout", { method: "POST" });
+  await api("/api/logout", { method: "POST" });
   state.dirty = false;
-  location.reload();
+  if (DEMO) location.assign("/"); else location.reload();
 });
+$("demo-reset").addEventListener("click", resetDemo);
 $("nav-select").addEventListener("change", (e) => go(e.target.value));
 window.addEventListener("hashchange", () => {
   if (!state.content) return;

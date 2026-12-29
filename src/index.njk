@@ -5,18 +5,28 @@ path: /
 {% extends "base.njk" %}
 
 {% block preload %}
+{%- if site.hero.image %}
   <link rel="preload" as="image" imagesrcset="{{ site.hero.image | srcsetFor }}" imagesizes="(min-width: 860px) 40vw, 92vw" fetchpriority="high" />
+{%- endif %}
 {% endblock %}
 
 {% block head %}
   {%- set studio = site.studio | studioInfo %}
   {%- set business = {
     "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": site.brand.name,
+    "url": site.meta.site_url + "/",
+    "inLanguage": "de",
+    "description": site.meta.demo_note,
+    "creativeWorkStatus": "Demo"
+  } if site.meta.demo_note else {
+    "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "name": site.brand.name + ", " + site.brand.tagline,
     "description": site.meta.description,
     "url": site.meta.site_url + "/",
-    "image": site.meta.site_url + "/og.jpg",
+    "image": site.meta.site_url + marke.vorschaubild,
     "email": site.brand.email,
     "telephone": site.brand.phone or undefined,
     "founder": { "@type": "Person", "name": site.brand.name, "jobTitle": site.brand.role or undefined },
@@ -41,7 +51,7 @@ path: /
 {% endblock %}
 
 {% block content %}
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero{% if not site.hero.image %} hero-plain{% endif %}" aria-labelledby="hero-title">
       <div class="shell hero-grid">
         <div class="hero-head">
           {% if site.hero.greeting_enabled %}
@@ -49,9 +59,11 @@ path: /
           {% endif %}
           <h1 id="hero-title">{{ site.hero.title_line1 }}<br /> {{ site.hero.title_line2 }}</h1>
         </div>
+        {% if site.hero.image %}
         <figure class="hero-media">
           {% respImg site.hero.image, site.hero.image_alt, "(min-width: 860px) 40vw, 92vw", false, "high" %}
         </figure>
+        {% endif %}
         <div class="hero-body">
           <p class="hero-status">{{ studio.status }}</p>
           <p class="hero-lead">{{ site.hero.lead }}</p>
@@ -61,7 +73,9 @@ path: /
       </div>
     </section>
 
-    <section class="section intro" aria-label="Worum es geht">
+    {% ifAsync not site.hero.image %}{% include "galerie.njk" %}{% endif %}
+
+    <section class="section{% if not site.hero.image %} section-flush{% endif %} intro" aria-label="Worum es geht">
       <div class="shell intro-grid">
         <p class="statement">{{ site.intro.paragraphs[0] }}</p>
         <div class="intro-more">
@@ -72,28 +86,7 @@ path: /
       </div>
     </section>
 
-    {%- set rows = site.portfolio.items | galleryRows %}
-    {%- if rows.length %}
-    <section class="section section-flush" id="portraits" aria-labelledby="portraits-title">
-      <div class="shell">
-        <div class="section-head">
-          <h2 id="portraits-title">{{ site.portfolio.title }}</h2>
-          {%- set beispiel = false %}
-          {%- for item in site.portfolio.items %}{% if item.image | istPlatzhalter %}{% set beispiel = true %}{% endif %}{% endfor %}
-          <p>{% if beispiel %}Beispielbilder, noch nicht aus eigenen Begegnungen. Dein Porträt entsteht ganz neu, gemeinsam.{% else %}{{ site.portfolio.note }}{% endif %}</p>
-        </div>
-        <div class="gallery">
-          {%- for row in rows %}
-          <div class="gallery-row" style="--sum:{{ row.sum }}">
-            {%- for item in row.items %}
-            <a class="gallery-item{% if item.wide %} is-wide{% endif %}" href="{{ item.image | largestFor }}" aria-label="Bild vergrößern: {{ item.alt }}" style="--r:{{ item.ratio }}{% if item.placeholder %};--lqip:url('{{ item.placeholder }}'){% endif %}">{% respImg item.image, item.alt, item.sizes %}</a>
-            {%- endfor %}
-          </div>
-          {%- endfor %}
-        </div>
-      </div>
-    </section>
-    {%- endif %}
+    {% ifAsync site.hero.image %}{% include "galerie.njk" %}{% endif %}
 
     <section class="section section-flush" id="ablauf" aria-labelledby="ablauf-title">
       <div class="shell">
@@ -189,9 +182,9 @@ path: /
 
     <section class="section section-flush" id="ueber" aria-labelledby="ueber-title">
       <div class="shell about">
-        <figure class="about-media" style="--natural:{{ site.about.image_width or 900 }}px">
+        {% if site.about.image %}<figure class="about-media" style="--natural:{{ site.about.image_width or 900 }}px">
           {% respImg site.about.image, site.about.image_alt, "(min-width: 860px) 36vw, 92vw" %}
-        </figure>
+        </figure>{% endif %}
         <div class="about-copy">
           <h2 id="ueber-title">{{ site.about.title }}</h2>
           {%- for text in site.about.paragraphs %}
@@ -221,7 +214,7 @@ path: /
 
           {% if studio.phase == "offen" %}
           <dl class="facts">
-            {% if studio.hasAddress %}<div><dt>Adresse</dt><dd><address>{{ studio.street }}<br />{{ studio.zip }} {{ studio.city }}</address><a href="{{ studio.route }}" target="_blank" rel="noopener">Route planen</a></dd></div>{% endif %}
+            {% if studio.hasAddress %}<div><dt>Adresse</dt><dd><address>{{ studio.street }}<br />{{ studio.zip }} {{ studio.city }}</address>{% if not site.meta.demo_note %}<a href="{{ studio.route }}" target="_blank" rel="noopener">Route planen</a>{% endif %}</dd></div>{% endif %}
             {% if site.studio.hours and site.studio.hours.length %}<div><dt>Zeiten</dt><dd>{% for h in site.studio.hours %}{{ h.days }}: {{ h.time }}{% if not loop.last %}<br />{% endif %}{% endfor %}</dd></div>{% endif %}
             {% if site.studio.directions and site.studio.directions.length %}<div><dt>Anfahrt</dt><dd>{% for d in site.studio.directions %}{{ d }}{% if not loop.last %}<br />{% endif %}{% endfor %}</dd></div>{% endif %}
           </dl>
@@ -230,13 +223,13 @@ path: /
 
           {% if studio.waitlist %}
           {%- set own = "_geplant" if studio.phase == "geplant" else "" %}
-          <form class="interest" action="/api/anfrage" method="post" data-email="{{ site.brand.email }}">
+          <form class="interest" action="/api/anfrage" method="post" data-email="{{ site.brand.email }}"{% if site.meta.demo_note %} data-demo{% endif %}>
             <h3>{{ site.studio["interest_title" + own] or "Bescheid bekommen, wenn es öffnet" }}</h3>
             <p>{{ site.studio["interest_text" + own] }}</p>
             <input type="hidden" name="art" value="interesse" />
             <p class="hp" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off" /></label></p>
             <div class="interest-row">
-              <label class="field"><span>Dein Ort</span><input name="ort" type="text" autocomplete="address-level2" maxlength="120" required /></label>
+              <label class="field"><span>Ort</span><input name="ort" type="text" autocomplete="address-level2" maxlength="120" required /></label>
               <label class="field"><span>E-Mail</span><input name="email" type="email" autocomplete="email" maxlength="200" required /></label>
               <button class="btn btn-primary" type="submit">{{ site.studio["interest_button" + own] or "Eintragen" }}</button>
             </div>

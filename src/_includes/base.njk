@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de"{% if site.portfolio.schwarzweiss %} class="is-mono"{% endif %}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -21,7 +21,7 @@
   <meta property="og:title" content="{{ pageTitle if title else site.meta.og_title }}" />
   <meta property="og:description" content="{{ pageDescription if title else site.meta.og_description }}" />
   <meta property="og:url" content="{{ site.meta.site_url }}{{ path or '/' }}" />
-  <meta property="og:image" content="{{ site.meta.site_url }}/og.jpg" />
+  <meta property="og:image" content="{{ site.meta.site_url }}{{ marke.vorschaubild }}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="{{ site.meta.og_image_alt }}" />
@@ -30,15 +30,18 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   {% block preload %}{% endblock %}
-  <link rel="preload" as="font" type="font/woff2" href="/fonts/acheria-regular.woff2" crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href="/fonts/hanken-normal-latin.woff2" crossorigin />
+  {%- for font in marke.vorladen %}
+  <link rel="preload" as="font" type="font/woff2" href="{{ font }}" crossorigin />
+  {%- endfor %}
+  <link rel="stylesheet" href="/marke.css" />
   <link rel="stylesheet" href="/styles.css" />
   {% block head %}{% endblock %}
 </head>
 {%- set studio = site.studio | studioInfo %}
 {%- set cta = site.hero.cta_label or "Vorgespräch anfragen" %}
+{%- set t = site.brand.ansprache | texte %}
 {%- set nav = [
-  { href: "/#portraits", label: "Portraits" },
+  { href: "/#portraits", label: site.portfolio.menu or "Portraits" },
   { href: "/#ablauf", label: "Ablauf" },
   { href: "/#fragen", label: "Fragen" },
   { href: "/#ueber", label: "Über mich" },
@@ -50,6 +53,10 @@
 {% endmacro %}
 <body{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  {% if site.meta.demo_note %}
+  <div class="demo-bar"><div class="shell"><p>{{ site.meta.demo_note }}</p><p><a href="/admin/?demo">Verwaltung ausprobieren</a></p></div></div>
+  {% endif %}
 
   <header class="site-header">
     <div class="shell header-inner">

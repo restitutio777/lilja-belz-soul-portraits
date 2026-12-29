@@ -50,9 +50,8 @@ The admin lists it live under *Übersicht*, *Vor dem Start*:
 1. Own pictures instead of the stock photos.
 2. A portrait of the photographer with at least 800 px width.
 3. Impressum and Datenschutz: replace every `[placeholder]`, have it checked.
-4. A licence for the headline font Acheria (`CLAUDE.md`, *Fonts*).
-5. An own domain, then `meta.site_url` in the admin.
-6. The store for inquiries (`BACKEND.md`, *Anfragen*).
+4. An own domain, then `meta.site_url` in the admin.
+5. The store for inquiries (`BACKEND.md`, *Anfragen*).
 
 ## Deploy
 

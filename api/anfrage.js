@@ -41,7 +41,7 @@ module.exports = async (req, res) => {
     return answer(503, { error: "Der direkte Versand ist noch nicht eingerichtet.", code: "nicht_eingerichtet" }, "/anfragen#direkt");
   }
   if (await rateLimited(clientIp(req))) {
-    return answer(429, { error: "Das waren viele Nachrichten hintereinander. Bitte versuch es in einer Stunde noch einmal oder schreib direkt per E-Mail." }, "/anfragen#direkt");
+    return answer(429, { error: "Das waren viele Nachrichten hintereinander. Bitte in einer Stunde noch einmal versuchen oder direkt eine E-Mail schreiben." }, "/anfragen#direkt");
   }
 
   // One working channel is enough; a mail outage must not lose a stored inquiry.
