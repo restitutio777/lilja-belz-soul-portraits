@@ -1,7 +1,9 @@
 # Übergabe
 
-Stand: Umbau vom 28./29. Dezember 2026, Branch `claude/wonderful-babbage-jr6c8p`,
-Entwurfs-PR #36. Ältere Übergaben stehen in der Git-Historie dieser Datei.
+Stand: Umbau vom 28./29. Dezember 2026, **live seit 29. Dezember 2026** (PR #36).
+Ebenfalls live: `studio-demo` (PR #5) und das Angebot unter
+`site-web-intuitif.fr/photographes` (`site-web-intuitiv`, PR #15). Ältere
+Übergaben stehen in der Git-Historie dieser Datei.
 
 ## Was jetzt da ist
 
@@ -44,8 +46,10 @@ Resend, Speichern im Admin auf Vercel mit dem neuen Editor.
 
 ## Offen, braucht den Betreiber
 
-1. **Speicher verbinden** (Upstash, `BACKEND.md`, „Anfragen"). Erst damit wird die
-   Nachfrage zählbar. Optional Resend für E-Mails.
+1. **Speicher verbinden** (Upstash, `BACKEND.md`, „Anfragen"). Erst damit kommen
+   Anfragen an und die Nachfrage wird zählbar. Danach neu deployen, eine echte
+   Anfrage vom Absenden bis zum Löschen prüfen und den Anbieter im Datenschutz
+   nennen. Optional Resend für E-Mails.
 2. **Eigene Bilder.** Alle sechs sind Stockfotos und auf der Seite als Beispiele
    gekennzeichnet. Das Bild unter Über mich ist zudem sehr klein.
 3. **Impressum und Datenschutz** ausfüllen und prüfen lassen.
