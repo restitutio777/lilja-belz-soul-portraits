@@ -20,6 +20,11 @@ Entwurfs-PR #36. Ältere Übergaben stehen in der Git-Historie dieser Datei.
   („Korn & Licht") läuft mit demselben Motor, in Sie-Form und mit offenem Studio.
 - **Überschriften in Fraunces.** Acheria war nur privat frei und ist entfernt.
 - **Probierverwaltung** `/admin/?demo`, nur wenn `meta.demo_note` gefüllt ist.
+- **Abgleich mit Kopien:** `node tools/motor.js ../kopie [--kopieren]` zeigt oder
+  überträgt Unterschiede am Motor (`RESELLER.md`).
+- **Angebot:** Site Web Intuitif bewirbt beide Projekte unter `/photographes`
+  (Repo `site-web-intuitiv`). Ändert sich die Gestaltung hier, dort die
+  Bildschirmfotos erneuern.
 - **Technik:** CSP und Permissions-Policy, `npm test`, `npm run dev:full`.
 
 Von portraitonly.com übernommen: Ort und Stand gleich im Startbereich, Formate
@@ -50,7 +55,10 @@ Resend, Speichern im Admin auf Vercel mit dem neuen Editor.
 6. **Preise und Stimmen**, beides nur echt. Die Bereiche erscheinen, sobald etwas
    eingetragen ist.
 7. **Schwelle fürs Studio** festlegen (`STUDIO.md`, Phase 1).
-8. **Eigene Domain**, danach `meta.site_url` im Admin.
+8. **Eigene Domain**, danach `meta.site_url` im Admin. `liljabelz.de` war am
+   29.12.2026 nicht registriert, Mails an `hallo@liljabelz.de` kommen also nicht an.
+9. **Einverständnis von Lilia Belz**, bevor ihre Seite öffentlich als Werkprobe
+   beworben wird.
 
 ## Für die nächste Sitzung
 

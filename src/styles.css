@@ -115,6 +115,8 @@ h3 {
 .demo-bar { background: var(--night); color: var(--night-soft); font-size: 0.95rem; }
 .demo-bar .shell { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.15rem 1.5rem; padding-block: 0.6rem; }
 .demo-bar p { margin: 0; }
+.demo-bar a { white-space: nowrap; }
+.demo-bar a + a { margin-left: 1rem; }
 .demo-bar a { color: var(--paper); text-decoration-color: currentColor; }
 .demo-bar :focus-visible { outline-color: var(--paper); }
 

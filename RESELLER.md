@@ -54,7 +54,8 @@ notifications are optional (`RESEND_API_KEY`). Details: `BACKEND.md`, *Anfragen*
 - **Address:** `brand.ansprache` is `du` or `sie` and switches the fixed words of the
   form and the error pages (`tools/texte.js`).
 - **Demo copy:** fill `meta.demo_note` to run a copy as a labelled demo with a trial
-  admin at `/admin/?demo`. Leave it empty for a real client.
+  admin at `/admin/?demo`. `meta.demo_link_url` and `meta.demo_link_label` add a link to
+  the offer behind it. Leave all three empty for a real client.
 - **Name, logo, copy, images, email, phone:** all in `/admin` (or
   `src/_data/site.json`). Without a logo file the name is set in type.
 - **Studio:** choose the phase (`STUDIO.md`). A photographer with a room starts

@@ -55,7 +55,7 @@
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
   {% if site.meta.demo_note %}
-  <aside class="demo-bar" aria-label="Hinweis zur Demo"><div class="shell"><p>{{ site.meta.demo_note }}</p><p><a href="/admin/?demo">Verwaltung ausprobieren</a></p></div></aside>
+  <aside class="demo-bar" aria-label="Hinweis zur Demo"><div class="shell"><p>{{ site.meta.demo_note }}</p><p><a href="/admin/?demo">Verwaltung ausprobieren</a>{% if site.meta.demo_link_url %} <a href="{{ site.meta.demo_link_url }}">{{ site.meta.demo_link_label }}</a>{% endif %}</p></div></aside>
   {% endif %}
 
   <header class="site-header">

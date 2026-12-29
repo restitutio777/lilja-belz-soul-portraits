@@ -276,7 +276,7 @@
       });
       var v = values(flow);
       var summary = $(".flow-summary", flow);
-      summary.textContent = [v.anlass, v.raum, v.zeitraum, v.ort].filter(Boolean).join(", ");
+      summary.textContent = [v.anlass, v.format, v.raum, v.zeitraum, v.ort].filter(Boolean).join(" · ");
       summary.hidden = at !== steps.length - 1;
       $(".form-status", flow).textContent = "";
       if (!opts || !opts.initial) {
