@@ -100,7 +100,7 @@ def build_svg():
     tracking = head.get("laufweite", 0)
     hero, brand = SITE["hero"], SITE["brand"]
     claim = [hero["title_line1"], hero["title_line2"]]
-    sub = ", ".join(v for v in (brand.get("tagline"), brand.get("discipline")) if v)
+    sub = ", ".join(dict.fromkeys(v for v in (brand.get("tagline"), brand.get("discipline")) if v))
 
     margin = 88
     out = []

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "b1",
+    "vor": 0.3,
+    "art": "anfrage",
+    "status": "neu",
+    "name": "Hannah Beispiel",
+    "email": "hannah@example.org",
+    "telefon": "",
+    "ort": "Aachen",
+    "anlass": "Ein Neubeginn",
+    "raum": "In einem ruhigen Raum",
+    "zeitraum": "In den nächsten drei Monaten",
+    "nachricht": "Ich habe seit Jahren kein Foto von mir, das ich mag. Können wir vorher telefonieren?"
+  },
+  {
+    "id": "b2",
+    "vor": 1.5,
+    "art": "interesse",
+    "status": "neu",
+    "ort": "Aachen",
+    "email": "lena@example.org"
+  },
+  {
+    "id": "b3",
+    "vor": 3,
+    "art": "anfrage",
+    "status": "neu",
+    "name": "Thomas Muster",
+    "email": "thomas@example.org",
+    "telefon": "0221 000000",
+    "ort": "Köln",
+    "anlass": "Als Geschenk für jemanden",
+    "raum": "Das besprechen wir",
+    "zeitraum": "So bald wie möglich",
+    "nachricht": "Ein Porträt für meine Mutter zum 70. Geburtstag."
+  },
+  {
+    "id": "b4",
+    "vor": 6,
+    "art": "interesse",
+    "status": "neu",
+    "ort": "Aachen",
+    "email": "eva@example.org"
+  },
+  {
+    "id": "b5",
+    "vor": 8,
+    "art": "anfrage",
+    "status": "in_kontakt",
+    "name": "Selma Probe",
+    "email": "selma@example.org",
+    "telefon": "",
+    "ort": "Aachen",
+    "anlass": "Einfach für mich",
+    "raum": "Draußen",
+    "zeitraum": "In den nächsten drei Monaten",
+    "nachricht": ""
+  },
+  {
+    "id": "b6",
+    "vor": 12,
+    "art": "interesse",
+    "status": "neu",
+    "ort": "Bonn",
+    "email": "kira@example.org"
+  },
+  {
+    "id": "b7",
+    "vor": 19,
+    "art": "anfrage",
+    "status": "erledigt",
+    "name": "Ines Exempel",
+    "email": "ines@example.org",
+    "telefon": "",
+    "ort": "Maastricht",
+    "anlass": "Für meine Arbeit",
+    "raum": "Bei mir zu Hause",
+    "zeitraum": "So bald wie möglich",
+    "nachricht": "Ich gebe Yogakurse und brauche zwei Bilder für meine Website."
+  }
+]

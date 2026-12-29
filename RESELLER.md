@@ -39,7 +39,14 @@ free tier), connect it to the project, redeploy. Without it the form falls back
 to the visitor's mail program and the admin cannot count demand. Mail
 notifications are optional (`RESEND_API_KEY`). Details: `BACKEND.md`, *Anfragen*.
 
-### 4. Brand the front end
+### 4. Switch the demo off, then brand the front end
+- **Demo off, first of all:** the template ships as the demo "Soul Portraits One". Empty
+  the *Demo-Hinweis* in the admin (*Suche und Teilen*) and delete
+  `src/_data/beispielanfragen.json`. While the note is filled, inquiries stay in the
+  visitor's browser and never arrive. *Vor dem Start* reminds you.
+- **Legal pages:** write Impressum and Datenschutz for the client, the demo texts only
+  explain the demo. The Datenschutz names hosting, the store for inquiries and the mail
+  service. Have both checked.
 - **Colours, fonts, measures:** `src/marke.css` is the only stylesheet that differs
   between clients: `--paper*` (background), `--ink*` (text), `--accent`, `--night*`
   (footer), `--font-display`, `--font-serif`, `--font-body` and the `@font-face`

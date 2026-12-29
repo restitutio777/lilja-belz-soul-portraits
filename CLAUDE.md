@@ -7,15 +7,17 @@ doc it points you to for the task at hand.
 
 It plays **two roles at once**:
 
-1. **A live production site** — the portfolio of portrait photographer Lilia
-   Belz ("Soul Portraits"), at https://soulportraits-six.vercel.app.
+1. **A live demo site** — "Soul Portraits One", an invented portrait photographer,
+   at https://soulportraits-six.vercel.app. It shows photographers what their own
+   website could look like and is advertised on `site-web-intuitif.fr/photographes`.
+   Never put a real person's name, face or data into it.
 2. **A reseller template** — the same code is marked as a GitHub *template*, so
    each new client photographer gets an isolated copy (own repo, Vercel project,
    domain, login). See `RESELLER.md`.
 
 Because of role 2, keep the **engine** (Eleventy build, `api/` backend, admin
 UI) generic and configurable; only `src/_data/site.json`, `src/marke.css`,
-`src/_data/marke.json` and a few assets are client-specific. Don't hardcode "Lilia Belz" into the engine.
+`src/_data/marke.json` and a few assets are client-specific. Don't hardcode the brand name into the engine.
 
 ### Template vs. clients — how changes propagate
 
@@ -41,8 +43,9 @@ UI) generic and configurable; only `src/_data/site.json`, `src/marke.css`,
 - **Demo mode**: while `meta.demo_note` is filled, the site shows it as a line on
   top, claims no business in its JSON-LD, keeps test inquiries in the visitor's
   browser and offers a trial admin at `/admin/?demo` (no login, never calls the
-  API). Sample inquiries: `src/_data/beispielanfragen.json` (optional). Used by the sister
-  repo `studio-demo` ("Korn & Licht"), which runs the same engine.
+  API). Sample inquiries: `src/_data/beispielanfragen.json` (optional). On here and in the
+  sister repo `studio-demo` ("Korn & Licht"), which runs the same engine. **A real client
+  copy must empty `meta.demo_note`**, otherwise inquiries never arrive (`RESELLER.md`).
 - **Inquiries**: `/api/anfrage` (public) writes to Upstash/KV, `/api/postfach`
   (session) reads them for the admin inbox. **Never write inquiry data into the
   repository, it is public.** Without a store the form falls back to a

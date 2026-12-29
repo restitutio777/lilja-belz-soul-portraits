@@ -116,7 +116,7 @@ h3 {
 .demo-bar .shell { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.15rem 1.5rem; padding-block: 0.6rem; }
 .demo-bar p { margin: 0; }
 .demo-bar a { white-space: nowrap; }
-.demo-bar a + a { margin-left: 1rem; }
+.demo-bar a:not(:last-child) { margin-right: 1rem; }
 .demo-bar a { color: var(--paper); text-decoration-color: currentColor; }
 .demo-bar :focus-visible { outline-color: var(--paper); }
 
@@ -568,6 +568,10 @@ html:not(.js) .flow-nav [type="button"], html:not(.js) [data-demo] [type="submit
 }
 
 @media (max-width: 519px) {
+  /* A long name wraps instead of pushing the menu off the screen. */
+  .header-inner { gap: 1rem; }
+  .header-actions { flex-shrink: 0; }
+  .wordmark { min-width: 0; white-space: normal; }
   .cta-long { display: none; }
   .cta-short { display: inline; }
   .choices, .fields, .interest-row { grid-template-columns: 1fr; }
