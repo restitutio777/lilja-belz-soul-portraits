@@ -15,6 +15,13 @@ It plays **two roles at once**:
    each new client photographer gets an isolated copy (own repo, Vercel project,
    domain, login). See `RESELLER.md`.
 
+**This is the right repo.** `restitutio777/lilja-belz-soul-portraits` is the source of
+Soul Portraits One and of the template, deployed by the Vercel project `soulportraits`.
+The repo name is a leftover from an earlier draft and stays as it is (operator's decision,
+29 December 2026): it is internal, nobody visits it. Don't rename it and don't raise it
+again. What counts is the website: no name, e-mail address or portrait of the earlier
+photographer may appear in the pages, the admin, the meta texts or the preview card.
+
 Because of role 2, keep the **engine** (Eleventy build, `api/` backend, admin
 UI) generic and configurable; only `src/_data/site.json`, `src/marke.css`,
 `src/_data/marke.json` and a few assets are client-specific. Don't hardcode the brand name into the engine.
