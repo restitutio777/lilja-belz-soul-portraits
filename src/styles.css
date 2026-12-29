@@ -145,7 +145,6 @@ h3 {
 .nav a { padding-block: 0.5rem; font-size: 1rem; color: var(--ink-soft); text-decoration: none; }
 .nav a:hover, .nav a.is-active { color: var(--ink); text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 0.45em; }
 .header-actions { display: flex; align-items: center; gap: 0.5rem; margin-left: clamp(0rem, 1vw, 1rem); }
-.cta-short { display: none; }
 .back-link { font-size: 0.95rem; }
 
 .nav-toggle, .menu-close {
@@ -546,6 +545,8 @@ html:not(.js) .flow-nav [type="button"], html:not(.js) [data-demo] [type="submit
 
 @media (max-width: 859px) {
   .header-inner { height: 4.25rem; }
+  /* Name and menu only: people read first, the button waits under the lead. */
+  .header-actions .btn { display: none; }
   .hero-grid { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "head" "media" "body"; row-gap: 1.5rem; }
   .hero-media img { min-height: 0; max-height: 58svh; object-position: center 22%; }
   .hero-body { padding-top: 0; max-width: none; }
@@ -569,11 +570,7 @@ html:not(.js) .flow-nav [type="button"], html:not(.js) [data-demo] [type="submit
 
 @media (max-width: 519px) {
   /* A long name wraps instead of pushing the menu off the screen. */
-  .header-inner { gap: 1rem; }
-  .header-actions { flex-shrink: 0; }
   .wordmark { min-width: 0; white-space: normal; }
-  .cta-long { display: none; }
-  .cta-short { display: inline; }
   .choices, .fields, .interest-row { grid-template-columns: 1fr; }
   .choice span { min-height: 3.25rem; padding-block: 0.6rem; }
   .interest-row .btn, .flow-nav .btn-primary, .hero-body .btn, .closing .btn { width: 100%; }

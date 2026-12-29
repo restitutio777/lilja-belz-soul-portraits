@@ -50,6 +50,8 @@ against cream. Clay is rare: status line, focus ring, button hover.
   landscape pictures take the full width and portraits sit in pairs.
 - Formats and facts are rows with hairlines, not cards.
 - Below 1020px the navigation folds into a full-screen `<dialog>`.
+- Below 860px the header holds only the name and the menu, no inquiry button. People read
+  first; the button waits under the lead, in the menu and at the end of the page.
 
 - Options the owner can switch in the admin: all portraits in the same 4:5 frame
   (`portfolio.einheitlich`), all photographs in black and white
